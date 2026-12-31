@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WYRM Plus｜ワイヤー１本で、成層圏を駆けろ。</title>
+<meta name="claude:search" content="Steam向け2Dワイヤーアクション「WYRM Plus（ワイアームプラス）」の紹介ページ。下へスクロールすると画面が左から右へ進み、主人公がレールにワイヤーをかけてスイングとジャンプを繰り返しながらゴールへ向かう。遊び方、特徴、価格に加え、アイテム６種、チェイン、全８ステージの攻略ガイドを載せたゲームのランディングページ。">
+<meta name="description" content="アンカーを飛ばして成層圏を駆ける、簡単操作のハイスピードワイヤーアクション。Steamで配信中。">
+<!-- リンクを貼ったときのカード表示。置き場所を変えたら、下の2つのURLも直す -->
+<meta property="og:url" content="https://harvestgamefarm.github.io/wyrm-plus-site/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Harvest Game Farm">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:title" content="WYRM Plus｜ワイヤー１本で、成層圏を駆けろ。">
+<meta property="og:description" content="アンカーを飛ばして成層圏を駆ける、簡単操作のハイスピードワイヤーアクション。Steamで配信中。">
+<meta property="og:image" content="https://harvestgamefarm.github.io/wyrm-plus-site/img/card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="WYRM Plusのロゴと、手を差し伸べる主人公パイソン">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@HarvestGameFarm">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap">
+<style>
+:root{color-scheme:dark;--soft:#d9d3ea;--night:#0b0714;--red:#d9290f;--coin:#ff2f92;--panel:rgba(13,8,28,.8)}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--night);scroll-padding-top:76px}
+/* Stick（SIL Open Font License 1.1、img/stick-OFL.txt）。ページで使う文字だけを抜き出したもの */
+@font-face{font-family:"Stick Web";src:url(img/stick.woff2) format("woff2");font-display:swap}
+body{margin:0;color:#fff;font:500 17px/1.75 "Stick Web","Zen Kaku Gothic New",system-ui,sans-serif;background:var(--night);word-break:auto-phrase;overflow-x:clip}
+img{display:block;max-width:100%;height:auto}
+h1,h2,p{margin:0}
+h1,h2{font-weight:900;font-style:oblique;line-height:1.28;text-wrap:balance}
+h1{font-size:clamp(28px,4.6vw,56px)}
+h2{font-size:clamp(23px,3vw,38px)}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--coin);outline-offset:3px}
+
+#full{position:fixed;z-index:8;right:12px;bottom:12px;width:48px;height:48px;padding:12px;border:0;border-radius:14px;background:rgba(11,7,20,.72);color:#fff;cursor:pointer}
+#full[hidden]{display:none}#full svg{display:block;width:24px;height:24px}
+header{position:fixed;z-index:9;inset:0 0 auto;min-height:60px;background:rgba(11,7,20,.97);display:flex;align-items:center;gap:0 24px;padding-inline:max(4vw,16px)}
+header b{font-size:18px;font-weight:900;white-space:nowrap}
+#hud{margin-right:auto;font-size:15px;font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums;display:flex;align-items:center;gap:7px}
+#coins{min-width:3ch;text-align:left}
+#dist{min-width:4.6em;margin-right:14px;text-align:right}
+#hud i{display:inline-block;width:13px;height:13px;border:3px solid var(--coin);background:#fff;border-radius:50%;flex:none}
+header a{display:flex;align-items:center;min-height:44px;font-size:15px;font-weight:700;text-decoration:none;white-space:nowrap}
+header a:not(.buy):hover{text-decoration:underline;text-underline-offset:6px}
+.buy{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 30px;background:var(--red);font-size:18px;font-weight:900;text-decoration:none;white-space:nowrap;position:relative;overflow:hidden;border-radius:18px}
+.buy::after{content:"";position:absolute;inset:0;border:26px solid transparent;border-image:url(img/win-frame.png) 37/23px stretch;pointer-events:none}
+.buy:hover{background:#b9200a}
+header .buy{padding:0 22px;font-size:15px;min-height:46px}
+
+.sky,canvas{position:absolute;pointer-events:none}
+/* 宇宙: 動かさず、地平線の弧まで1枚に収める。絵の上が足りない画面では、上下反転した絵を継ぐ */
+.sky{--h:max(34.12vw,40svh);--top:calc(57svh - .87*var(--h));inset:0;background:linear-gradient(transparent,#a6c6ef) 0 calc(var(--top) + .94*var(--h))/100% calc(.06*var(--h) + 1px) no-repeat,url(img/sky.jpg) 50% var(--top)/auto var(--h) no-repeat #a6c6ef}
+.sky::before{content:"";position:absolute;inset:0 0 auto;height:max(0px,calc(var(--top) + 1px));background:url(img/sky.jpg) 50% 100%/auto var(--h) no-repeat #04040c;transform:scaleY(-1);background-position:50% 0}
+canvas{inset:0;width:100%;height:100%}
+#glow{mix-blend-mode:screen;mix-blend-mode:plus-lighter}
+
+/* ゲーム内のウインドウ: 半透明の板、走査線、立体の縁 */
+.panel,.items,#guide details{position:relative;isolation:isolate;border-radius:29px;overflow:hidden;background:var(--panel)}
+.panel::before,.items::before,#guide details::before{content:"";position:absolute;z-index:-1;inset:6px;border:48px solid transparent;border-image:url(img/win-shade.webp) 48 fill/48px round;opacity:.22;pointer-events:none}
+.panel::after,.items::after,#guide details::after{content:"";position:absolute;z-index:2;inset:0;border:40px solid transparent;border-image:url(img/win-frame.png) 37/37px stretch;pointer-events:none}
+.panel p{color:var(--soft);margin-top:10px}
+.art{position:relative;height:min(29vw,52svh);overflow:hidden}
+.art img{position:absolute}
+.art .who{right:0;top:0;height:128%;width:auto;max-width:none;-webkit-mask:linear-gradient(#000 60%,transparent 77%);mask:linear-gradient(#000 60%,transparent 77%)}
+.art .logo{left:max(5vw,16px);top:8%;height:88%;width:auto;max-width:none}
+.lead{padding:22px max(6vw,16px);display:grid;gap:14px;justify-items:start;text-shadow:0 1px 3px #0b0714,0 0 5px #0b0714,0 0 12px #17102b,0 2px 26px #17102b}
+.lead p{font-weight:700;max-width:31em}
+.row{display:flex;flex-wrap:wrap;gap:10px 26px;align-items:center}
+.row a:not(.buy),.txt a:not(.buy){font-weight:700;min-height:44px;display:inline-flex;align-items:center;text-underline-offset:6px}
+.pic{display:grid;grid-template-columns:1.15fr 1fr;align-items:center}
+.pic img{width:100%;height:100%;object-fit:cover;aspect-ratio:16/9}
+.txt{padding:clamp(18px,3vw,40px)}
+.play{position:relative;display:block;height:100%}
+.play::after{content:"";position:absolute;inset:0;margin:auto;width:76px;height:76px;background:var(--red);clip-path:polygon(18% 0,100% 50%,18% 100%)}
+.play:hover::after{background:#ff4a2c}
+.how{padding:clamp(18px,3vw,38px)}
+ol{list-style:none;margin:20px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+li{background:rgba(255,255,255,.09);border-radius:14px;padding:14px 18px 16px;border:3px solid transparent}
+li.on{border-color:var(--coin);background:rgba(255,47,146,.24)}
+li b{font-size:21px;font-weight:900}
+.panel li p{margin-top:2px;font-size:16px}
+.get{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(18px,4vw,52px);align-items:center;padding:clamp(20px,3vw,42px)}
+.get .buy{margin-top:18px}
+dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:5px 20px;font-size:16px}
+dt{color:var(--soft)}dd{margin:0;font-weight:700}
+.foot{display:flex;flex-wrap:wrap;gap:0 24px;font-size:15px;margin-top:8px}
+.foot>*{min-height:44px;display:flex;align-items:center;text-underline-offset:5px}
+.foot span{color:var(--soft)}
+
+/* 攻略ガイド */
+#guide{position:relative;background:var(--night);padding:0 max(5vw,16px) 90px}
+.edge{position:absolute;inset:-9vw 0 auto;height:15vw;pointer-events:none;overflow-x:clip}
+.edge img{position:absolute;width:auto;max-width:none}
+#guide>section,#guide>.top{position:relative;max-width:1000px;margin:0 auto;padding-top:clamp(56px,8vw,104px)}
+#guide>.top{padding-top:clamp(90px,12vw,170px)}
+#guide .items{background:rgba(112,120,220,.2)}
+#guide details{background:#9a2784}
+#guide .items::before,#guide details::before{opacity:.14}
+#guide .top h2{font-size:clamp(30px,5vw,56px)}
+#guide h3{margin:0;font-size:22px;font-weight:900;line-height:1.4}
+#guide p{color:var(--soft);max-width:38em;margin-top:12px}
+#guide strong{color:#fff}
+.jump{display:flex;flex-wrap:wrap;gap:0 26px;margin-top:18px}
+.jump a{min-height:44px;display:flex;align-items:center;font-weight:700;text-underline-offset:6px}
+.duo{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px 48px;align-items:center}
+.duo img{width:clamp(150px,20vw,230px)}
+.pips{list-style:none;margin:34px 0 0;padding:0;display:grid;grid-template-columns:repeat(15,minmax(0,1fr));gap:16px 0;align-items:center;max-width:820px;font-size:14px;font-weight:900}
+.pips li{all:unset;position:relative;height:44px;display:grid;place-items:center;color:#5a0f35}
+.pips li::before{content:"";position:absolute;left:0;right:0;top:50%;height:7px;margin-top:-3px;background:url(img/rail.png) 0 0 repeat-x}
+.pips li::after{content:"";position:relative;grid-area:1/1;width:14px;height:14px;border:4px solid var(--coin);background:#fff;border-radius:50%;box-sizing:border-box}
+.pips .b::after{width:36px;height:36px;border-width:5px}
+.pips .b b{z-index:1;grid-area:1/1;font-size:14px;font-weight:900}
+.pips .x::after{width:44px;height:44px;background:#ffd84d;border-color:#fff}
+.facts{list-style:none;margin:28px 0 0;padding:0;display:grid;gap:14px}
+.facts li{all:unset;display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:0 20px}
+.facts b{font-size:17px}.facts span{color:var(--soft)}
+details{margin-top:26px;max-width:640px;padding:8px 24px}
+summary{cursor:pointer;font-weight:900;min-height:48px;display:list-item;line-height:48px}
+#guide details p{margin:0 0 14px;color:#fff}
+.items{margin-top:30px;padding:14px 12px}
+.item{display:grid;grid-template-columns:96px minmax(0,1fr) auto;gap:2px 24px;align-items:center;padding:14px 26px 14px 16px;align-content:center}
+.item img{width:96px;height:96px;grid-row:span 2;image-rendering:pixelated}
+#guide .item p{margin-top:2px;font-size:16px;line-height:1.65;grid-column:2/4}
+.item h3{align-self:end}
+.item .cost{align-self:end;width:82px;display:flex;align-items:center;justify-content:space-between;font-size:20px;font-weight:900;white-space:nowrap;font-variant-numeric:tabular-nums}
+.cost i{display:inline-block;width:15px;height:15px;border:4px solid var(--coin);background:#fff;border-radius:50%;margin-right:8px;flex:none}
+.gim{list-style:none;margin:36px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 48px}
+.gim li{all:unset;display:grid;grid-template-columns:128px minmax(0,1fr);gap:0 24px;align-items:center}
+.gim img{width:128px;height:128px;object-fit:contain}
+.gim .m{color:var(--soft);font-size:15px}
+#guide .gim p{margin-top:4px;font-size:16px;line-height:1.7}
+.name{display:flex;align-items:center;gap:22px}
+.name img{width:clamp(96px,12vw,140px)}
+.help{margin-top:30px;display:grid;gap:30px 56px;grid-template-columns:repeat(2,minmax(0,1fr))}
+#guide .help p{margin-top:6px}
+.map{display:grid;grid-template-columns:minmax(0,1fr);gap:26px;list-style:none;margin:40px 0 0;padding:0}
+.map li{all:unset;display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:0 36px;align-items:center}
+.map img,.map .wait{width:100%;aspect-ratio:16/9;object-fit:cover}
+.map .wait{display:grid;place-items:center;background:#1c1033;color:var(--soft);font-size:15px}
+.map .m{color:var(--soft);font-size:15px;font-variant-numeric:tabular-nums}
+#guide .map p{margin-top:6px}
+.end a{min-height:44px;display:inline-flex;align-items:center;text-underline-offset:6px}
+.end{display:flex;flex-wrap:wrap;gap:14px 26px;align-items:center}
+
+/* 縦並び表示: 動きを減らす設定、低い画面、収まらない場合 */
+.flat .stage{position:relative;padding-top:60px}
+.flat .sky{position:fixed;background:url(img/sky.jpg) 50% 100%/cover}
+.flat .sky::before{display:none}
+.flat canvas,.flat #hud{display:none}
+.flat header b{margin-right:auto}
+.flat .scene{position:relative;max-width:1160px;margin:0 auto;padding:clamp(28px,5vw,60px) max(4vw,16px)}
+.flat .scene:first-child{max-width:none;padding:0}
+
+/* 横スクロール表示 */
+.side .stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;touch-action:pan-y}
+.side .track{position:absolute;inset:0 auto 0 0;display:flex;will-change:transform}
+.side .scene{flex:none;width:132vw;height:100%;padding:39svh 0 16px;display:grid;align-content:center;justify-items:center}
+.side .scene>*{width:min(1080px,88vw)}
+.side .scene:first-child{width:100vw;padding:60px 0 0;align-content:start}
+.side .scene:first-child>*{width:100%}
+.side .scene:last-child{width:100vw}
+.side .pic img{max-height:54svh}
+
+@media(max-width:760px){
+ .edge{height:120px;inset:-64px 0 auto}
+ .duo,.help,.gim{grid-template-columns:minmax(0,1fr)}
+ .gim li{grid-template-columns:88px minmax(0,1fr);gap:0 16px}.gim img{width:88px;height:88px}
+ .pips{grid-template-columns:repeat(6,minmax(0,1fr));gap:8px 0}
+ .facts li{grid-template-columns:minmax(0,1fr)}
+ .item{grid-template-columns:64px minmax(0,1fr);gap:2px 14px;padding:14px}
+ .item img{width:64px;height:64px;grid-row:span 2;align-self:start}
+ .item .cost{width:auto;justify-content:flex-start}
+ #guide .item p{grid-column:1/3;margin-top:8px}
+ .map{gap:36px}.map li{grid-template-columns:minmax(0,1fr);gap:12px}
+ header{gap:0 10px} header .buy{padding:0 15px;font-size:14px}
+ #hud{font-size:12.5px;gap:4px}
+ #dist{margin-right:3px;min-width:4.6em} #coins{min-width:2ch}
+ header a:not(.buy,.keep),header .buy span{display:none}
+ header .buy{padding:0 20px}
+ header b{font-size:14px}
+ .pic,.get{grid-template-columns:minmax(0,1fr)}
+ .pic img{aspect-ratio:16/9}
+ .side .pic img{max-height:25svh}
+ .play::after{width:58px;height:58px}
+ .side .scene{padding-top:35svh}
+ .get{gap:16px}
+ ol{grid-template-columns:minmax(0,1fr);gap:8px;margin-top:14px}
+ li{padding:8px 14px 10px}
+ .side .lead{padding-top:8px}
+ .side .lead h1,.side .lead p{max-width:72vw}
+ body{font-size:16px}
+ .buy{padding:0 22px}
+}
+@media(max-width:520px){
+ .art{height:min(48svh,118vw)}
+ .art .logo{top:10px;left:4vw;height:auto;width:80vw}
+ .art .who{top:auto;bottom:-15vw;height:auto;width:92vw;right:-2vw}
+}
+@media(max-height:720px) and (min-width:761px){
+ .side .track{font-size:15px;line-height:1.6}
+ .side .scene{padding:36svh 0 10px}
+ .side .art{height:min(29vw,43svh)}
+ .side .lead{padding-block:8px;gap:8px}
+ .side .track h1{font-size:clamp(28px,3.8vw,46px)}.side .track h2{font-size:26px}
+ .side .pic img{max-height:52svh}
+ .side .txt,.side .how,.side .get{padding-block:16px}
+ .side .track ol{margin-top:12px}.side .track li{padding:8px 16px}
+ .side .track dl{gap:1px 18px;font-size:15px}.side .foot{margin-top:2px}.side .get .buy{margin-top:12px;min-height:48px}
+}
+@media(max-height:840px) and (max-width:760px){
+ .side .track{font-size:14.5px;line-height:1.55}
+ .side .scene{padding:33svh 0 8px}
+ .side .pic img{max-height:20svh}
+ .side .track h1{font-size:25px}.side .track h2{font-size:20px}
+ .side .art{height:42svh}
+ .side .lead{gap:8px;padding-block:4px}
+ .side .txt,.side .how,.side .get{padding:12px 16px}
+ .side .track ol{margin-top:8px;gap:6px}.side .track li{padding:4px 12px 6px}.side .track li b{font-size:17px}.side .track li p{font-size:14px}
+ .side .get{gap:8px}.side .get .buy{margin-top:8px;min-height:46px}.side .track dl{gap:1px 16px;font-size:14px}.side .foot{margin-top:0}
+}
+@media(max-height:620px) and (max-width:760px) and (orientation:portrait){
+ .side .scene{padding:31svh 0 6px}
+ .side .scene:first-child{padding-top:56px}
+ .side .art{height:38svh}
+ .side .art .logo{width:62vw}.side .art .who{width:74vw}
+ .side .pic img{max-height:16svh}
+ .side .track h1{font-size:22px}.side .track h2{font-size:18px}
+ .side .lead h1,.side .lead p{max-width:84vw}
+ .side .txt,.side .how,.side .get{padding:9px 14px}
+ .side .get{gap:4px}.side .get .buy{margin-top:6px}
+ .side #play h2+p,.side .get .foot span{display:none}
+ .side #goal{padding-top:37svh}
+}
+/* 横持ちのスマホ: 窓は下寄せの低い形にして、左に絵、右に文 */
+@media(max-height:500px) and (orientation:landscape){
+ header{min-height:48px}header .buy{min-height:44px}
+ .side .track{font-size:14px;line-height:1.5}
+ .side .scene,.side .scene:last-child{padding:38svh 0 8px}
+ .side .scene>*{width:min(720px,84vw)}
+ .side .scene:first-child{padding:48px 0 0}
+ .side .track h1{font-size:24px}.side .track h2{font-size:19px}
+ .side .art{height:calc(52svh - 48px)}
+ .side .art .logo{top:4%;left:max(5vw,16px);height:92%;width:auto}
+ .side .art .who{top:0;bottom:auto;right:0;height:150%;width:auto}
+ .side .lead{gap:5px;padding:4px max(5vw,16px)}
+ .side .lead h1,.side .lead p{max-width:none}
+ .side .panel p{margin-top:4px}
+ .side .pic{display:grid;grid-template-columns:minmax(0,1fr);min-height:46svh}
+ .side .pic .txt{margin-left:38%}
+ .side .pic>img,.side .pic>.play{position:absolute;inset:0 auto 0 0;width:38%;height:100%;max-height:none;aspect-ratio:auto}
+ .side .pic .play img{height:100%;max-height:none;aspect-ratio:auto}
+ .side .txt,.side .how{padding:12px 20px}
+ .side .track ol{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:8px}
+ .side .track li{padding:5px 12px 8px}.side .track li b{font-size:16px}.side .track li p{font-size:13.5px}
+ .side .get{grid-template-columns:1fr 1.1fr;gap:20px;padding:10px 20px}
+ .side .get .buy{margin-top:8px;min-height:44px}
+ .side .track dl{font-size:13.5px;gap:0 14px}.side .foot{margin-top:0;font-size:14px}.side .foot span{display:none}
+ .play::after{width:48px;height:48px}
+}
+</style>
+</head>
+<body class="flat">
+<header>
+ <b>WYRM Plus</b>
+ <div id="hud" aria-hidden="true"><span id="dist"></span><i></i>×<span id="coins">0</span></div>
+ <a href="#play">遊び方</a><a href="#stages">特徴</a><a href="#goal">価格</a><a class="keep" href="#guide">攻略</a>
+ <a class="buy" href="https://store.steampowered.com/app/4221430/WYRM_Plus/?utm_source=website&amp;utm_medium=header" aria-label="Steamで見る">Steam<span>で見る</span></a>
+</header>
+<button id="full" type="button" aria-label="全画面で見る" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M3 9V3h6M15 3h6v6M21 15v6h-6M9 21H3v-6"/></svg></button>
+<div id="run"><div class="stage" id="stage">
+ <div class="sky" id="sky" aria-hidden="true"></div>
+ <canvas id="sea" aria-hidden="true"></canvas>
+ <canvas id="back" aria-hidden="true"></canvas>
+ <canvas id="glow" aria-hidden="true"></canvas>
+ <main class="track" id="track">
+  <section class="scene" id="start">
+   <div class="art"><img class="who" src="img/python.webp" alt="赤いスーツを着た主人公パイソン" width="947" height="654"><img class="logo" src="img/logo.webp" alt="WYRM Plus" width="1000" height="457"></div>
+   <div class="lead"><h1>ワイヤー１本で、成層圏を駆けろ。</h1><p>フックして、スイングして、ジャンプ。簡単操作で楽しめるハイスピードワイヤーアクション。</p>
+   <div class="row"><a class="buy" href="https://store.steampowered.com/app/4221430/WYRM_Plus/?utm_source=website&amp;utm_medium=title">Steamで見る</a><a href="#story" id="go">スクロールで出発</a></div></div>
+  </section>
+  <section class="scene" id="story"><div class="panel pic">
+   <a class="play" href="https://www.youtube.com/watch?v=2RIIjBSTCtA" aria-label="トレーラーをYouTubeで見る"><img src="img/sc01.jpg" alt="ブースターから光を噴いて加速する場面" width="1600" height="900"></a>
+   <div class="txt"><h2>危険な作業は、人気スポーツになった。</h2><p>成層圏に浮かぶ希少な粒子「エルヴニウム」。ワイヤーでそれを集める者たちは「ワイアーム」と呼ばれる。</p><a href="https://www.youtube.com/watch?v=JKEKIus2qEg">プレイ画面の紹介動画</a></div>
+  </div></section>
+  <section class="scene" id="play"><div class="panel how">
+   <h2>使うのは１ボタン。問われるのはタイミング。</h2><p>雲の上のコースから落ちないように、アンカーを飛ばして進みます。</p>
+   <ol id="steps"><li><b>フック</b><p>頭上のレールにアンカーを飛ばす。</p></li><li><b>スイング</b><p>振り子の勢いで速度をつける。</p></li><li><b>ジャンプ</b><p>切り離して飛び出し、次のレールへ。</p></li></ol>
+  </div></section>
+  <section class="scene" id="stages"><div class="panel pic"><img src="img/sc02.jpg" alt="飛行船が浮かぶ雲海でスイングする主人公" width="1600" height="900"><div class="txt"><h2>シームレスな全８ステージ</h2><p>コースの起伏とギミックを読み、止まることなくゴールまで駆け抜けます。</p></div></div></section>
+  <section class="scene" id="shop"><div class="panel pic"><img src="img/shop.jpg" alt="アイテムを選ぶショップ画面" width="1600" height="900"><div class="txt"><h2>安全重視か、スピード重視か</h2><p>集めたエルヴニウムでアイテムを購入。やり直しの回数を増やす、好きな角度にアンカーを撃つなど、自分のスタイルに合わせて選べます。</p></div></div></section>
+  <section class="scene" id="ranking"><div class="panel pic"><img src="img/sc05.jpg" alt="リングを抜けて加速する場面" width="1600" height="900"><div class="txt"><h2>１秒を削る、オンラインランキング</h2><p>まずは完走。その先はタイムアタック。世界中のプレイヤーと記録を競えます。</p></div></div></section>
+  <section class="scene" id="goal"><div class="panel get">
+   <div><h2>さあ、飛び出そう。</h2><p>iOSで生まれた「WYRM」を、Steam向けに大幅リニューアルしました。</p><a class="buy" href="https://store.steampowered.com/app/4221430/WYRM_Plus/?utm_source=website&amp;utm_medium=goal">Steamで見る</a></div>
+   <div><dl><dt>ジャンル</dt><dd>ワイヤーアクション × スピードランレース</dd><dt>機種</dt><dd>PC（Steam）</dd><dt>価格</dt><dd>600円</dd><dt>操作</dt><dd>マウス、ゲームパッド</dd><dt>言語</dt><dd>日本語、英語</dd></dl>
+   <div class="foot"><a href="#guide">攻略ガイドを読む</a><a href="https://x.com/HarvestGameFarm">公式X</a><span>© Harvest Game Farm</span></div></div>
+  </div></section>
+ </main>
+ <canvas id="front" aria-hidden="true"></canvas>
+</div></div>
+<article id="guide">
+ <div class="edge" aria-hidden="true"><img src="img/cloud1.webp" alt="" style="left:-6%;height:92%;top:4%"><img src="img/cloud3.webp" alt="" style="right:-5%;height:96%"><img src="img/cloud2.webp" alt="" style="left:27%;height:88%;top:14%"><img src="img/cloud1.webp" alt="" style="left:44%;height:100%;top:2%"></div>
+ <div class="top"><h2>攻略ガイド</h2><p>チェインのつなぎ方、アイテム選び、ステージギミック、全８ステージの見どころ。</p>
+  <nav class="jump" aria-label="攻略ガイドの目次"><a href="#g-chain">チェイン</a><a href="#g-items">アイテム</a><a href="#g-gim">ギミック</a><a href="#g-help">困ったとき</a><a href="#g-map">ステージ</a></nav></div>
+
+ <section id="g-chain"><h2>チェインをつなぐ</h2><p>スピードに乗ってジャンプを続けると、チェインが増えます。３の倍数で、進む勢いが約２割増す大ジャンプ。まわりのエルヴニウムもまとめて集まります。</p>
+  <ol class="pips" aria-label="1から30までのチェイン。3の倍数で大ジャンプ"><li></li><li></li><li class="b"><b>3</b></li><li></li><li></li><li class="b"><b>6</b></li><li></li><li></li><li class="b"><b>9</b></li><li></li><li></li><li class="b"><b>12</b></li><li></li><li></li><li class="b"><b>15</b></li><li></li><li></li><li class="b"><b>18</b></li><li></li><li></li><li class="b"><b>21</b></li><li></li><li></li><li class="b"><b>24</b></li><li></li><li></li><li class="b"><b>27</b></li><li></li><li></li><li class="b x"><b>30</b></li></ol>
+  <ul class="facts"><li><b>増える</b><span>十分なスピードで、アンカーを外してジャンプしたとき。</span></li><li><b>途切れる</b><span>遅いままジャンプしたとき。ぶら下がったまま５秒たったとき。ぶら下がっている間に、スピードが落ちすぎたとき。</span></li></ul>
+  <details><summary>30チェインで何が起きる？</summary><p>コンティニューが１回増えます。60、90チェインでも同じです。つなぎ続けるほど、失敗できる回数が増えていきます。</p></details></section>
+
+ <section id="g-items"><h2>アイテム</h2><p>集めたエルヴニウムと、ショップで交換します。装備できるのは３つまで。使ってもなくなりません。</p>
+ <div class="items">
+  <div class="item"><img src="img/item-continue.webp" alt="" width="128" height="128" loading="lazy"><h3>コンティニュー</h3><div class="cost"><i></i>250</div><p>ドローンを呼ぶ、チェックポイントからやり直す。この２つに使える回数が、最初は２回つきます。強化は１段階250で１回ずつ増え、最大10回。</p></div>
+  <div class="item"><img src="img/item-free.webp" alt="" width="128" height="128" loading="lazy"><h3>フリーアングル</h3><div class="cost"><i></i>300</div><p>左スティックやマウスで、好きな角度にアンカーを放てます。進む向き以外にあるレールも狙えます。</p></div>
+  <div class="item"><img src="img/item-slow.webp" alt="" width="128" height="128" loading="lazy"><h3>バレットタイム</h3><div class="cost"><i></i>300</div><p>長押しで時間がゆっくりになります。効くのは約２秒で、少しずつ元の速さに戻ります。フックのタイミングを取りやすくなります。</p></div>
+  <div class="item"><img src="img/item-gather.webp" alt="" width="128" height="128" loading="lazy"><h3>マグネット</h3><div class="cost"><i></i>1,000</div><p>エルヴニウムを引き寄せる範囲が広がります。スピードが出ていなくても集めやすく、高いアイテムを買う前の準備に向いています。</p></div>
+  <div class="item"><img src="img/item-slider.webp" alt="" width="128" height="128" loading="lazy"><h3>レールスライド</h3><div class="cost"><i></i>1,250</div><p>フックすると、ワイヤーの上を滑ります。長押しでその場に留まれます。扱いは難しめ、加速力は段違いです。</p></div>
+  <div class="item"><img src="img/item-long.webp" alt="" width="128" height="128" loading="lazy"><h3>ロングアンカー</h3><div class="cost"><i></i>3,000</div><p>アンカーが届く距離が伸びます。一番高価ですが、ぜひ手に入れたい一品です。</p></div>
+ </div></section>
+
+ <section id="g-gim"><h2>ステージギミック</h2><p>コースには、レールのほかにもさまざまな仕掛けがあります。味方につければ、記録が大きく縮みます。</p>
+ <ol class="gim">
+  <li><img src="img/hook-turbo.webp" alt="" loading="lazy"><div><h3>ターボフック</h3><span class="m">全ステージ</span><p>つかまると、振れる向きへ強く加速します。勢いがつけば、そのままぐるりと一回転。</p></div></li>
+  <li><img src="img/gim-ring.webp" alt="" loading="lazy"><div><h3>ブーストリング</h3><span class="m">全ステージ</span><p>くぐると、どこから入ってもリングの向きへ撃ち出されます。大型のリングはさらに速く、８面には連続で並びます。</p></div></li>
+  <li><img src="img/jelly.webp" alt="" loading="lazy"><div><h3>風船クラゲ</h3><span class="m">７面に群生</span><p>ぶつかると跳ね返されます。落ちる方向へ弾かれることもあるので、見つけたらドローンを呼ぶ準備を。</p></div></li>
+  <li><img src="img/drone.webp" alt="" loading="lazy"><div><h3>コース上のドローン</h3><span class="m">全ステージ</span><p>回収すると、コンティニューが１回増えます。体が届かなくても、アンカーを当てれば取れます。</p></div></li>
+ </ol></section>
+
+ <section id="g-help"><div class="name"><h2>困ったとき</h2><img src="img/trophy.webp" alt="緑の竜のぬいぐるみ" width="405" height="457" loading="lazy"></div><div class="help">
+  <div><h3>スピードが出ない</h3><p>落下の勢いを使ってスイングします。減速しても、ぶら下がっていればまた加速できます。動くワイヤーは、速度を活かしも殺しもします。</p></div>
+  <div><h3>すぐ落ちてしまう</h3><p>落ちきる前にドローンを呼びます。いつでも呼べるように構えておくのがコツです。バレットタイムも助けになります。</p></div>
+  <div><h3>先へ進めない</h3><p>まずコンティニューの強化を。コース上でドローンを見つけたら回収します。使える回数が１回増え、アンカーを当てても取れます。</p></div>
+  <div><h3>高いアイテムに手が届かない</h3><p>先にマグネットを交換します。スピードを上げるほど、エルヴニウムはさらに寄ってきます。</p></div>
+  <div><h3>ドローンを間違えて呼んだ</h3><p>つかまる前なら、ドローンのボタンを押し続けると帰ってもらえます。使った回数も戻ります。</p></div>
+ </div></section>
+
+ <section id="g-map"><div class="duo"><div><h2>全８ステージ</h2><p>コースは一本道でつながっています。数字は、スタートからそのステージに入るまでの距離です。各ステージの入口がチェックポイントです。</p></div><img src="img/drone.webp" alt="プロペラで飛ぶ赤いドローン" width="450" height="450" loading="lazy"></div>
+ <ol class="map">
+  <li><img src="img/st1.webp" alt="気球の観覧席の上を進む主人公" width="880" height="495" loading="lazy"><div><h3>１　上空10kmのランデヴー</h3><span class="m">スタート</span><p>気球に乗った観客が見守る出発点。まずはフック、スイング、ジャンプのリズムをつかみます。</p></div></li>
+  <li><div class="wait">画像準備中</div><div><h3>２　星と雲の水平線</h3><span class="m">1,570m</span><p>長めのステージ。途中の3,233m地点にもチェックポイントがあります。</p></div></li>
+  <li><img src="img/st3.webp" alt="飛行船が並ぶ空域でスイングする主人公" width="880" height="495" loading="lazy"><div><h3>３　螺旋の分かれ道</h3><span class="m">4,219m</span><p>飛行船だけが入れる空域です。</p></div></li>
+  <li><div class="wait">画像準備中</div><div><h3>４　銀河航路を辿って</h3><span class="m">5,184m</span></div></li>
+  <li><div class="wait">画像準備中</div><div><h3>５　試しの門</h3><span class="m">6,784m</span><p>多くの挑戦者がふるい落とされる難所。コンティニューを残して入りたいところです。</p></div></li>
+  <li><img src="img/st6.webp" alt="大きな風船クラゲのそばでレールを進む主人公" width="880" height="495" loading="lazy"><div><h3>６　慈悲の女神</h3><span class="m">8,168m</span><p>穏やかで、エルヴニウムも多い空域。ここでしっかり集めます。</p></div></li>
+  <li><img src="img/st7.webp" alt="頭上に巨大なクラゲが浮かぶ中を加速する主人公" width="880" height="495" loading="lazy"><div><h3>７　生命の循環</h3><span class="m">9,673m</span><p>風船クラゲの群生地。見つけたら、ドローンを呼ぶ準備を。途中の10,938m地点にもチェックポイントがあります。</p></div></li>
+  <li><img src="img/st8.webp" alt="嵐で暗くなった空をリングへ向かって飛ぶ主人公" width="880" height="495" loading="lazy"><div><h3>８　旅路の果て</h3><span class="m">12,265m</span><p>ゴール直前で嵐が待ち受けます。</p></div></li>
+ </ol></section>
+
+ <section class="end"><a class="buy" href="https://store.steampowered.com/app/4221430/WYRM_Plus/?utm_source=website&amp;utm_medium=guide">Steamで見る</a><a href="#start">最初に戻る</a></section>
+</article>
+<script>
+{
+ const $=i=>document.getElementById(i),root=document.body,scenes=[...document.querySelectorAll('.scene')],steps=[...$('steps').children];
+ const calm=matchMedia('(prefers-reduced-motion:reduce)');
+ // okは読み込みが完全に終わった印。途中でもnaturalWidthは入るので、それで判断すると空の絵を使い回してしまう
+ const img=n=>{const i=new Image();i.onload=()=>{i.ok=dirty=true};i.src='img/'+n;return i};
+ let dirty=true;
+ const hero=img('hero.png'),node=img('node.webp'),rail=img('rail.png'),glow=img('rail-glow.png'),ring=[img('ring-back.webp'),img('ring-front.webp')],gate=img('gate.webp'),sonic=img('sonic.webp'),boost=img('boost.webp'),line=[img('line-off.png'),img('line-on.png')],pics={};
+ for(const[k,n]of Object.entries({r:'balloon-r',g:'balloon-g',s:'ship',k:'jelly',d:'drone-body',y:'drone-gyro',a:'cloud1',b:'cloud2',c:'cloud3'}))pics[k]=img(n+'.webp');
+ // 背景の飾り: 種類, 横位置(画面幅の倍数), 上端(高さの割合), 大きさ(高さの割合), 流れる速さ
+ const props=[['s',2.5,.28,.1,.35],['s',4.4,.22,.11,.4],['g',1.5,.44,.42,.62],['r',2.2,.3,.27,.55],['g',2.95,.5,.36,.6],['s',2.75,.4,.17,.55],];
+ // 序盤の観覧バルーン: 種類, 出発時の横位置, 上端, 大きさ, 流れる速さ, 濃さ。奥から順に並べ、最後の数個は手前を速く横切る薄い影
+ // 横位置を1.1以上にして、タイトル画面とキャラクターの絵には出さない。遠すぎる小さなものは置かない
+ const crowd=[['g',1.12,.62,.19,.42,1],['r',1.42,.6,.18,.41,1],['g',1.78,.58,.2,.43,1],...(innerWidth>760?[['r',2.12,.62,.18,.42,1]]:[]),
+  ['r',1.15,.5,.24,.5,1],['r',1.95,.5,.26,.53,1],['g',2.36,.42,.3,.58,1],
+  ['g',1.2,.84,.5,1.2,.34],['r',1.8,.77,.58,1.3,.32],['g',2.5,.82,.52,1.22,.34],['r',3.2,.76,.6,1.32,.32],['g',3.9,.83,.54,1.25,.34]];
+ const scenery=[...props,...crowd].sort((a,b)=>a[4]-b[4]||a[3]-b[3]);   // 流れが遅い(遠い)ものから描く
+ const tall={};                                                // 支柱まで描いた1枚絵。薄く重ねても継ぎ目が出ない
+ const balloon=k=>{const i=pics[k];if(tall[k]||!i.ok)return tall[k];const c=tall[k]=document.createElement('canvas'),g=c.getContext('2d');c.width=306;c.height=2600;
+  for(let y=393;y<2600;y+=39)g.drawImage(i,143,335,22,39,143,y,22,39);g.drawImage(i,0,0);return c};
+ // 雲海: ゲームと同じ3種類の雲を、奥の小さな列から手前の大きな列へ重ねる。列ごとに1枚の横長の絵にして、奥ほどゆっくり流す
+ let rows=[],gap=0,beat=60;                                  // beat: 止まっている間の描き直し間隔(ms)
+ function sea(){
+  const S=[pics.a,pics.b,pics.c];rows=[];if(S.some(i=>!i.ok))return;
+  const N=5,edge=.57+.13*Math.max(.3412*W/H,.4),d=Math.min(devicePixelRatio||1,1.5);
+  for(let n=0;n<N;n++){
+   const f=n/(N-1),h=H*lerp(.165,.42,Math.pow(f,1.25)),top=H*lerp(edge-.055,.8,Math.pow(f,1.55)),step=h*lerp(.8,1.1,f),m=Math.ceil(W*1.25/step),w=m*step;
+   const c=document.createElement('canvas'),g=c.getContext('2d'),pad=h*.22;c.width=Math.round(w*d);c.height=Math.round((h*1.2+pad)*d);g.scale(c.width/w,d);g.fillStyle='#93b4e0';g.fillRect(0,pad+h*.5,w,h);
+   for(let k=0;k<m;k++){                                      // 右端からはみ出した分は左端にも描いて継ぎ目をなくす
+    const i=S[Math.floor(rnd(n*37+k+.3)*3)],q=h*(.82+.36*rnd(n*41+k+.7)),z=q*i.naturalWidth/i.naturalHeight,x=(k+.5*rnd(n*43+k+.1))*step,y=pad*rnd(n*47+k+.9)*(n?1:.4),flip=rnd(n*53+k+.5)<.5;
+    for(const o of[0,-w]){g.save();g.translate(x+o+(flip?z:0),y);if(flip)g.scale(-1,1);g.drawImage(i,0,0,z,q);g.restore()}
+   }
+   g.globalCompositeOperation='source-atop';g.fillStyle=`rgba(196,226,255,${.3*(1-f)})`;g.fillRect(0,0,w,h*2); // 奥ほど大気でかすむ
+   const up=rows[n-1];if(up)up.h=Math.min(up.h,top+pad+h*.5+2-up.top);   // 手前の列に隠れる下側は描かない
+   rows.push({c,w,top,d:c.height/(h*1.2+pad),h:Math.min(h*1.2+pad,H-top),v:lerp(.03,.62,Math.pow(f,1.5))});
+  }
+ }
+ // 風船クラゲ: 終盤の1か所に集める。加算合成。1匹ずつ大きさ、周期、傾きが違う。手前ほど大きい
+ const rnd=n=>{const s=Math.sin(n*127.1)*43758.5453;return s-Math.floor(s)};
+ let jellies=[];                                            // [横, 縦, 大きさ, 濃さ, 周期, ずれ] 横は群れの左端から、単位はpx
+ function school(){                                         // 密な中心と、そこからこぼれて薄れていく個体。中心は重なり合い、外ほど小さく離れる
+  const u=H*(small?.8:1),cx=W*(small?.75:.62),cy=H*.74,gs=(a,b)=>Math.sqrt(-2*Math.log(rnd(a)+1e-6))*Math.cos(6.283*rnd(b));
+  jellies=[[cx,cy-u*.02,u*.235,1,70,0]];
+  for(let i=1,n=0;i<2600&&n<(small?46:84);i++){
+   const k=rnd(i+.11),[ox,oy,sx,sy]=k<.5?[.27,.05,.19,.042]:k<.7?[-.3,.07,.14,.034]:[.05,.055,.62,.05]; // 主な塊、小さな塊、こぼれた個体
+   const gx=gs(i+.23,i+.37),gy=gs(i+.41,i+.59),x=cx+u*(ox+gx*sx),y=cy+u*(oy+gy*sy-gx*sx*.03);
+   const d=Math.min(Math.hypot((x-cx-u*.27)/(u*.36),(y-cy-u*.05)/(u*.11)),Math.hypot((x-cx+u*.3)/(u*.27),(y-cy-u*.07)/(u*.09))); // 一番近い塊からの遠さ
+   const out=smooth((d-.45)/1.3),h=u*lerp(.05+.075*Math.pow(rnd(i+.51),1.8),.03+.028*rnd(i+.51),out);
+   if(y<H*.68||y>H*1.02)continue;
+   if(jellies.every((j,m)=>Math.hypot(j[0]-x,j[1]-y)>(j[2]+h)*.5*(m?lerp(.6,1.5,out):.86))){jellies.push([x,y,h,lerp(.5,.36,out),34+rnd(i+.67)*30,rnd(i+.83)*6.28]);n++}
+  }
+  jellies.sort((a,b)=>a[2]-b[2]);
+ }
+ const mini=document.createElement('canvas');mini.width=0;                 // 小さいクラゲ用の縮小画像
+ const lerp=(a,b,t)=>a+(b-a)*t,cl=t=>Math.max(0,Math.min(1,t)),smooth=t=>{t=cl(t);return t*t*(3-2*t)};
+ const bg=$('back').getContext('2d'),fg=$('front').getContext('2d'),gl=$('glow').getContext('2d');
+ let XS,A0,N0,x0,x1,xe,xl,RY,LA,first,last,wave=0,drawn=0,coins=-1,W,H,wide=false,side=false,span=1,len=1,L,C,HALF,small,tile,lastY=-1,lastCam=0,lean=0;
+ const SOLID={r:1,g:1};
+ const FLY=3.92;                                            // フックせずに飛ぶ横の距離(ワイヤーの長さの倍数)
+ const TH=.96;                                               // 振れ幅(ラジアン)
+
+ function layout(){
+  const past=side&&scrollY>len+LA+2?$('guide').getBoundingClientRect().top:null,keep=side?scrollY/len:0;
+  W=document.documentElement.clientWidth;H=innerHeight;wide=H<=500&&W>H;small=W<=760&&!wide;
+  side=!calm.matches&&H>=(wide?270:small?400:540);
+  root.className=side?'side':'flat';
+  if(side){                                                  // 内容が高さに収まらなければ縦並びに戻す
+   const box=$('stage').getBoundingClientRect();H=box.height;
+   const low=s=>{const e=s.lastElementChild;return Math.max(e.getBoundingClientRect().bottom-box.top-H,small||wide?e.scrollHeight-e.clientHeight:0)};
+   for(const s of scenes){const e=s.lastElementChild;e.style.zoom='';
+    if(small||wide)for(let z=.96;low(s)>1&&z>=.8;z-=.04)e.style.zoom=z}   // 背の低いスマホでは、はみ出す窓だけ少し縮める
+   if(scenes.some(s=>low(s)>1)){side=false;root.className='flat';for(const s of scenes)s.lastElementChild.style.zoom=''}
+  }
+  $('track').style.transform='';
+  if(!side){$('run').style.height='';return}
+  span=$('track').scrollWidth-W;
+  len=span*(small?Math.max(1.6,H*.75/W):wide?.7:1);LA=H*.45;
+  $('run').style.height=len+LA+H+'px';
+  L=Math.min(H*.155,140);HALF=L*Math.sin(TH);
+  // コース: スタートライン → 中継機からはじまるレール → ブースト装置
+  xl=W*1.11;xe=span+base(span);RY=H*(small?H<620?.225:.255:.29);
+  x0=Math.ceil(W*(small?1.4:1.27)/G())*G();x1=Math.floor((xe-L*2.4)/G())*G();
+  A0=x0+G()*.45;{const z=x1-G()*.4-A0;N0=Math.max(1,Math.round(z/(HALF*2+L*FLY)));C=z/N0}
+  {let c=0;while(base(c)<-50&&c<W*2)c+=4;XS=c+base(c)}     // 主人公が左端に現れる位置
+  school();sea();gap=scenes[4].offsetLeft;first=hang(0,-TH);last=hang(N0,TH);
+  const d=Math.min(devicePixelRatio||1,2);
+  for(const g of[$('sea').getContext('2d'),bg,fg,gl]){g.canvas.width=W*d;g.canvas.height=H*d;g.setTransform(d,0,0,d,0,0)}
+  fg.imageSmoothingEnabled=false;
+  if(past!==null)scrollTo(0,$('guide').getBoundingClientRect().top+scrollY-past);else if(keep)scrollTo(0,keep*len);
+  dirty=true;
+ }
+ // 世界座標xでのレールの高さ
+ const G=()=>small?230:320;
+ function railY(x){const f=((x/G())%1+1)%1;return H*(small?.125:.15)+Math.sin(x/390)*H*.018+Math.sin(Math.PI*f)*14}
+ const base=c=>W*lerp(-.14,small?.5:.4,smooth(c/W/(small?1.4:1)));  // 主人公の画面内での位置
+ // 主人公の姿勢は進んだ距離だけで決まるので、戻れば巻き戻る
+ const grip=()=>small?40:46;                                 // 手から体の中心まで
+ const hang=(i,th)=>{const ax=A0+i*C,B=grip(),y=railY(ax);return{x:ax+Math.sin(th)*(L+B),y:y+Math.cos(th)*(L+B),rot:-th,th,ax,ay:y,step:th<-.5?0:1}};
+ // 空中: aからbへ。前後の短い区間だけ体を伸ばし、間は丸まって回る。nがあれば次のレールへ手を伸ばす
+ function fly(X,xa,xb,a,b,r0,r1,arc,n){
+  const D=xb-xa,u=cl((X-xa)/D),s=a.th===undefined?0:Math.min(.12,L*.4/D),e=n?1-Math.min(.2,L*.75/D):1,turn=2*Math.PI*Math.max(1,Math.round(D/L/2.1));
+  return{x:lerp(a.x,b.x,u),y:lerp(a.y,b.y,u)-arc*4*u*(1-u),rot:lerp(r0,r1-turn,cl((u-s)/(e-s))),th:u<.5?1:-1,ball:u>=s&&(!n||u<e),t:n?smooth((u-e)/(1-e)*1.05):0,nx:n&&n.ax,ny:n&&n.ay,step:2};
+ }
+ function pose(X){
+  if(X<A0-HALF)return fly(X,XS,A0-HALF,{x:XS,y:H*.8},first,0,TH,H*.2,first);
+  if(X>A0+N0*C+HALF)return fly(X,A0+N0*C+HALF,xe,last,{x:xe,y:RY},-TH,AIM,L*.3);
+  const i=Math.round((X-A0)/C),d=X-A0-i*C;
+  if(Math.abs(d)<=HALF)return hang(i,Math.asin(d/L));
+  const k=d>0?i:i-1;return fly(X,A0+k*C+HALF,A0+(k+1)*C-HALF,hang(k,TH),hang(k+1,-TH),-TH,TH,L*.375,hang(k+1,-TH));
+ }
+ const AIM=1.3;                                              // ブーストの向き(真上から右へ、ラジアン)
+ // ブースト後の主人公(画面座標)
+ const launch=q=>{const x=xe-span,a=(q<.2?q*q*2.5:q-.1)*1.35,R=W-x+120;return{x:x+R*a,y:RY-R*a/Math.tan(AIM),rot:AIM-q*Math.PI*5}};  // 衝撃と同じ向きへまっすぐ
+ const body=p=>[p.x,p.y];
+ // 主人公: ゲームと同じ部品を、同じ関節の位置で組み立てる。[画像の左端, 幅, 高さ, 軸x, 軸y(下から)]
+ const P={head:[0,133,153,.473,.206],body:[137,103,99,.221,.72],la:[244,115,86,.166,.788],ra:[363,83,174,.376,.819],ll:[450,104,101,.217,.848],rl:[558,84,168,.575,.884],ca:[646,126,89,.5,.5],cl:[776,122,112,.5,.5],an:[902,79,180,.5,1],ag:[985,80,80,.5,1]};
+ const part=(g,n,...j)=>{                                    // j: 親から順に [x, y, 角度, 横倍率, 縦倍率]
+  const[s,w,h,x,y]=P[n];g.save();
+  for(const[a,b,r=0,c=1,d=1]of j){g.translate(a*60,-b*60);g.rotate(-r*Math.PI/180);g.scale(c,d)}
+  g.drawImage(hero,s,0,w,h,-x*w,-(1-y)*h,w,h);g.restore();
+ };
+ function person(g,cx,cy,rot,th,ball){
+  if(!hero.ok)return;
+  const s=grip()/150;g.save();g.translate(cx,cy);g.rotate(rot);g.scale(s,s);g.imageSmoothingEnabled=true;
+  if(ball){const B=[-.82,-.16];part(g,'body',B);part(g,'head',B,[-.01,.26,-61]);part(g,'ca',B,[.56,.28,-2]);part(g,'cl',B,[.88,-.44,12])}
+  else{
+   g.translate(-20,-150);const k=th*26,A=[0,0],B=[.47,-1.95,th*6],R=[.55,-.95,-12.5+k,1,1.25];
+   part(g,'la',A,B,[1.05,-.16,-20.7-th*22]);part(g,'ll',A,B,R,[.11,-.26,25.4+k*.7,.97,1.04]);part(g,'body',A,B);part(g,'rl',A,B,R);part(g,'head',A,B,[.54,.19,-th*8]);part(g,'ra',A);
+  }
+  g.restore();
+ }
+ const ROOT={ag:58,an:158};                                  // アンカーの先端から根元まで
+ const claw=(g,n,x,y,rot)=>{if(!hero.ok)return;const s=grip()/150;g.save();g.translate(x,y);g.rotate(rot);g.scale(s,s);g.translate(0,-22);part(g,n,[0,0]);g.restore()};
+ function draw(cam,p,q){
+  const D=bg.canvas.width/W,home=g=>g.setTransform(D,0,0,D,0,0);
+  for(const g of[bg,fg,gl]){home(g);g.clearRect(0,0,W,H)}
+  if(!rows.length)sea();
+  {const s=$('sea').getContext('2d');home(s);s.clearRect(0,0,W,H);
+   for(const e of rows)for(let x=-((cam*e.v+wave*.4*(e.v+.05))%e.w);x<W;x+=e.w)s.drawImage(e.c,0,0,e.c.width,e.h*e.d,x,e.top,e.w,e.h)}
+  const U=small?W*1.1:Math.max(W,H*.9);
+  for(const[k,x,y,s,v,o]of scenery){                             // oがあるのは序盤のバルーン。横位置の基準だけが違う
+   const i=SOLID[k]?balloon(k):pics[k];if(!i||!(SOLID[k]||i.ok))continue;
+   const iw=i.width,ih=SOLID[k]?393:i.height,h=H*s*(small?o?.8:.72:1),w=h*iw/ih,Y=H*y,X=o?x*U-cam*v:x*W*(small?1.15:1.32)*v+W*.35-cam*v;
+   if(X>W||X+w<0)continue;
+   const n=SOLID[k]?Math.min(i.height,(H-Y)*ih/h):ih;
+   bg.globalAlpha=o||1;bg.drawImage(i,0,0,iw,n,X,Y,w,n*h/ih);
+  }
+  bg.globalAlpha=1;
+  let lit=false;gl.globalCompositeOperation='lighter';
+  {const i=pics.d,y=pics.y,s=Math.min(H*.21,W*.25),x=gap-cam,ms=wave/.03;beat=60; // ドローン: 窓と窓の間に浮かぶ。羽根は2コマ、上下は2秒周期(ゲームと同じ)
+   if(i.ok&&y.ok&&x>-s&&x<W+s){const Y=H*.54-(1-Math.cos(ms/1000*Math.PI))*.1*s,f=[0,1,0,0,1][Math.floor(ms/33.3)%5];
+    beat=32;bg.drawImage(i,x-s/2,Y-s/2,s,s);lit=true;gl.globalAlpha=.3;gl.drawImage(y,400*f,0,400,160,x-s*.635,Y-s*.556,s*1.27,s*.508);gl.globalAlpha=1}}
+  const g=fg,X=cam+base(cam),me=q>0||X<XS?null:pose(X);
+  // スタートライン: 加算合成。通過すると赤から青に変わる
+  {const i=line[X>xl?1:0],x=xl-cam;if(i.ok&&x>-30&&x<W+30){lit=true;const h=H*1.1;gl.globalAlpha=X>xl?.75:1;for(let y=-((h-wave*2%h)%h);y<H;y+=h)gl.drawImage(i,x-13,y,26,h)}}
+  const jelly=pics.k;
+  if(jelly.ok&&!mini.width){mini.width=mini.height=148;const c=mini.getContext('2d');c.imageSmoothingQuality='high';c.drawImage(jelly,0,0,148,148)}
+  if(jelly.ok)for(const[x,y,h,o,p,a]of jellies){
+   const X=(4.98*W*1.32-cam)*.82+W*.35+x;
+   if(X-h>W||X+h<0)continue;
+   lit=true;gl.save();gl.globalAlpha=o;gl.translate(X,y+Math.sin(wave/p+a)*Math.min(h*.06,7));gl.rotate(Math.sin(wave/p*.7+a*3)*.05);
+   gl.drawImage(h>H*.2?jelly:mini,-h/2,-h/2,h,h);gl.restore();
+  }
+  gl.globalAlpha=1;gl.canvas.style.display=lit||me||q>0?'':'none';
+  // ブースト装置の奥側と、縮んでいく光の輪
+  const rx=xe-cam,z=H*(small?.25:.3)/480,inRing=(c,f)=>{c.save();c.translate(rx,RY);c.rotate(AIM-Math.PI/2);f(c);c.restore()};
+  const shine=(c,i,x,w,h,o)=>{if(o<=0||!i.ok)return;c.globalAlpha=Math.min(1,o);c.globalCompositeOperation='lighter';c.drawImage(i,x-w/2,-h/2,w,h);c.globalAlpha=1;c.globalCompositeOperation='source-over'};
+  const seen=rx<W+300;
+  if(seen)inRing(bg,c=>{if(ring[0].ok)c.drawImage(ring[0],-272*z,-282*z,441*z,699*z);for(let k=0;k<3;k++){const t=(wave/34+k/3)%1,s=540*z*(1-t);shine(c,gate,0,s*.5,s,t)}});
+  // レールと中継機
+  const a=Math.max(x0,cam-30),b=Math.min(x1,cam+W+30);
+  if(b>a){                                                   // ゲームと同じく、線の上に光の波を流す
+   const strip=(i,z,shift)=>{if(!i.ok)return;const w=i.naturalWidth,h=i.naturalHeight;
+    if(!i.tile){i.tile=document.createElement('canvas');i.tile.width=w*2;i.tile.height=h;const q=i.tile.getContext('2d');q.drawImage(i,0,0);q.drawImage(i,w,0)}
+    for(let k=Math.max(Math.floor(a/20),Math.ceil(x0/20));k*20<b;k++){const x=k*20,y=railY(x),e=(railY(x+20)-y)/20;
+     g.setTransform(D,D*e,0,D,(x-cam)*D,y*D);g.drawImage(i.tile,(((x/z-shift)%w)+w)%w,0,20/z,h,0,-h*z/2,20.5,h*z)}
+    home(g)};
+   g.imageSmoothingEnabled=true;strip(rail,.8,0);strip(glow,.75,wave);
+  }
+  for(let k=Math.ceil(a/G());k*G()<=b;k++){const q=k*G()-cam,y=railY(k*G());if(node.ok)g.drawImage(node,q-27,y-17,54,49);g.fillStyle='rgba(111,224,164,.5)';g.beginPath();g.ellipse(q,y-7,13,7,0,0,7);g.fill()}
+  // 粒子(エルヴニウム)
+  const st=C/8,c0=Math.ceil((A0-HALF)/st),got=Math.max(0,Math.floor(X/st)-c0+1);
+  for(let j=Math.max(c0,Math.ceil(X/st+.2));j*st<Math.min(cam+W+20,xe-L*.6);j++){const[x,y]=body(pose(j*st));g.beginPath();g.arc(x-cam,y,6,0,7);g.fillStyle='#fff';g.fill();g.strokeStyle='#ff2f92';g.lineWidth=3.5;g.stroke()}
+  // 残像: ゲームと同じく、一定間隔でその場に残って薄れる
+  const figure=(g,m,x,rot)=>person(g,x,m.y,rot,m.th,m.ball);
+  if(me){
+   const gap=L*.42,N=7;gl.globalCompositeOperation='source-over';gl.imageSmoothingEnabled=false;  // 1体の中では重ねず、背景に対してだけ加算する
+   for(let k=Math.floor(X/gap)-N;k<=X/gap;k++){const x=k*gap,o=X-x;if(x<XS||o<gap*.5)continue;const m=pose(x);gl.globalAlpha=.85*cl(1-o/(gap*N));figure(gl,m,m.x-cam,m.rot)}
+   gl.globalAlpha=1;gl.imageSmoothingEnabled=true;
+   // ワイヤーと主人公
+   const hx=me.x-cam,B=grip(),rot=me.rot+(me.ax!==undefined?lean:0),px=hx+Math.sin(rot)*B,py=me.y-Math.cos(rot)*B;
+   // ワイヤー: 細い白線。振れるほど重みで下へたわみ、真下では張る
+   const wire=(x,y,bow)=>{const dx=px-x,dy=py-y,d=Math.hypot(dx,dy)||1,cx=x+dx*.64-dy/d*bow*2,cy=y+dy*.64+dx/d*bow*2;
+    g.beginPath();g.moveTo(x,y);g.quadraticCurveTo(cx,cy,px,py);g.lineCap='round';g.strokeStyle='rgba(255,255,255,.14)';g.lineWidth=2.6;g.stroke();g.strokeStyle='rgba(255,255,255,.92)';g.lineWidth=1.1;g.stroke()};
+   const s=grip()/150;
+   if(me.ax!==undefined){
+    const k=Math.sin(me.th)/Math.sin(TH),l=ROOT.ag*s;
+    wire(me.ax-cam-Math.sin(me.rot)*l,me.ay+Math.cos(me.rot)*l,L*k*Math.abs(k)*(k<0?.14:.24));
+    figure(g,me,hx,rot);claw(g,'ag',me.ax-cam,me.ay,me.rot);
+   }else if(me.t){                                           // 根元が手から離れ、先端がレールに届く
+    const a=Math.atan2(me.nx-cam-px,py-me.ny),l=ROOT.an*s,q=lerp(l*.2,Math.hypot(me.nx-cam-px,py-me.ny)-l,me.t),x=px+Math.sin(a)*q,y=py-Math.cos(a)*q;
+    wire(x,y,-.14*Math.abs(q));figure(g,me,hx,rot);claw(g,'an',x+Math.sin(a)*l,y-Math.cos(a)*l,a);
+   }else figure(g,me,hx,rot);
+  }
+  // ブースト: 噴射の光、広がる輪、右へ飛び去る主人公
+  if(q>0)inRing(g,c=>{const f=smooth(q/.04)*(1-smooth((q-.14)/.22)),S=z*(220+(small?560:760)*(1-(1-cl(q/.3))**3));
+   // 衝撃: 根元の太い箇所(画像の48.8%, 77%)を中心に拡大
+   c.save();c.rotate(Math.PI/2);if(boost.ok&&f>0){c.globalCompositeOperation='lighter';c.globalAlpha=f;c.drawImage(boost,-.488*S,-.77*S,S,S)}c.restore();c.globalAlpha=1;
+   const t=cl(q/.4),s=(300+(small?500:900)*t)*z;shine(c,sonic,0,s*.5,s,1.4*(1-t))});
+  if(seen&&ring[1].ok)inRing(g,c=>c.drawImage(ring[1],-272*z,-282*z,441*z,699*z));
+  if(q>0){
+   gl.globalCompositeOperation='source-over';
+   for(let k=7;k>0;k--){const o=q-k*.03;if(o<0)continue;const m=launch(o);gl.globalAlpha=.85*(1-k/8);person(gl,m.x,m.y,m.rot,0,true)}
+   gl.globalAlpha=1;
+   const m=launch(q);g.globalAlpha=1;person(g,m.x,m.y,m.rot,0,true);
+  }
+  steps.forEach((s,i)=>s.classList.toggle('on',!!me&&i===me.step));
+  $('dist').textContent=Math.round(q>0?0:cl((xe-X)/(xe-xl))*15563).toLocaleString('ja-JP')+'m';
+  if(got!==coins){coins=got;$('coins').textContent=got}
+ }
+ function tick(now){
+  if(side){
+   const y=Math.max(0,Math.min(len+LA,scrollY)),p=cl(y/len),q=cl((scrollY-len)/(H*.8)),cam=p*span;
+   lean=lean*.9+cl(Math.abs(cam-lastCam)/60)*.02*Math.sign(cam-lastCam);lastCam=cam;
+   if(dirty||scrollY!==lastY||Math.abs(lean)>.002||(now-drawn>beat&&scrollY<len+LA+H)){
+    dirty=false;drawn=now;wave=now*.03;lastY=scrollY;
+    $('track').style.transform=`translate3d(${-cam}px,0,0)`;
+    draw(cam,p,q);
+   }
+  }
+  requestAnimationFrame(tick);
+ }
+ // 場面への移動
+ const target=s=>{const b=s.lastElementChild;return cl((s.offsetLeft+b.offsetLeft-s.offsetLeft*(b.offsetParent===s?0:1)-(W-b.offsetWidth)/2)/span)*len};
+ const visit=(s,fast)=>{if(!s)return;if(side&&scenes.includes(s))scrollTo({top:s===scenes[0]?0:target(s),behavior:fast?'auto':'smooth'});else s.scrollIntoView()};
+ const current=()=>{let k=0,m=1e9;scenes.forEach((s,i)=>{const d=Math.abs((i?target(s):0)-scrollY);if(d<m){m=d;k=i}});return k};
+ const hop=d=>{const i=current()+d;visit(i<scenes.length?scenes[Math.max(0,i)]:$('guide'))};
+ document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(a){e.preventDefault();visit($(a.hash.slice(1)))}});
+ addEventListener('keydown',e=>{if(side&&scrollY<=len+LA+2&&!e.altKey&&!e.ctrlKey&&!e.metaKey&&(e.key==='ArrowRight'||e.key==='ArrowLeft')){e.preventDefault();hop(e.key==='ArrowRight'?1:-1)}});
+ $('stage').addEventListener('focusin',e=>{if(!side)return;$('stage').scrollLeft=0;const s=e.target.closest('.scene');if(s&&e.target.matches(':focus-visible'))visit(s,true)});
+ $('stage').addEventListener('scroll',()=>{$('stage').scrollLeft=0});
+ // 横向きの操作も受け付ける
+ addEventListener('wheel',e=>{if(side&&Math.abs(e.deltaX)>Math.abs(e.deltaY)){e.preventDefault();scrollBy(0,e.deltaX)}},{passive:false});
+ let tx=0,ty=0;
+ $('stage').addEventListener('touchstart',e=>{tx=e.touches[0].clientX;ty=e.touches[0].clientY},{passive:true});
+ $('stage').addEventListener('touchend',e=>{const t=e.changedTouches[0],dx=t.clientX-tx;if(side&&Math.abs(dx)>45&&Math.abs(dx)>1.5*Math.abs(t.clientY-ty))hop(dx<0?1:-1)},{passive:true});
+ let rw=innerWidth,rh=innerHeight;
+ // 確認用の全画面ボタン: 枠の中(Claude)で見ているときだけ出す。自分のサイトに置いたページには出ない
+ {const f=$('full'),show=()=>{f.hidden=self===top||!document.fullscreenEnabled||!!document.fullscreenElement};show();
+  f.onclick=()=>document.documentElement.requestFullscreen({navigationUI:'hide'}).catch(()=>{f.hidden=true});
+  document.addEventListener('fullscreenchange',()=>{show();setTimeout(()=>{rw=innerWidth;rh=innerHeight;layout()},250)})}
+ addEventListener('resize',()=>{if(innerWidth!==rw||Math.abs(innerHeight-rh)>120){rw=innerWidth;rh=innerHeight;layout()}});
+ calm.addEventListener('change',layout);
+ layout();document.fonts?.ready.then(layout);
+ const h=location.hash&&$(location.hash.slice(1));if(h)visit(h,true);
+ requestAnimationFrame(tick);
+}
+</script>
+</body>
+</html>
