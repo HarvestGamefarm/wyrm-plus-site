@@ -26,6 +26,7 @@ html{background:var(--night);scroll-padding-top:76px}
 /* M PLUS 1p（SIL Open Font License 1.1、img/mplus-OFL.txt）。ページで使う文字だけを抜き出したもの */
 @font-face{font-family:"M PLUS Web";src:url(img/mplus-500.woff2) format("woff2");font-weight:100 500;font-display:swap}
 @font-face{font-family:"M PLUS Web";src:url(img/mplus-800.woff2) format("woff2");font-weight:600 900;font-display:swap}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}   /* iPhoneの横持ちで文字が勝手に大きくなるのを止める */
 body{margin:0;color:#fff;font:500 17px/1.75 "M PLUS Web",system-ui,sans-serif;background:var(--night);word-break:auto-phrase;overflow-x:clip}
 img{display:block;max-width:100%;height:auto}
 h1,h2,p{margin:0}
@@ -414,13 +415,16 @@ summary{cursor:pointer;font-weight:900;min-height:48px;display:list-item;line-he
  function layout(){
   const past=side&&scrollY>len+LA+2?$('guide').getBoundingClientRect().top:null,keep=side?scrollY/len:0;
   W=document.documentElement.clientWidth;H=innerHeight;wide=H<=500&&W>H;small=W<=760&&!wide;
-  side=!calm.matches&&H>=(wide?270:small?400:540);
+  side=!calm.matches&&H>=(wide?200:small?400:540);
   root.className=side?'side':'flat';
   if(side){                                                  // 内容が高さに収まらなければ縦並びに戻す
    const box=$('stage').getBoundingClientRect();H=box.height;
-   const low=s=>{const e=s.lastElementChild;return Math.max(e.getBoundingClientRect().bottom-box.top-H,small||wide?e.scrollHeight-e.clientHeight:0)};
+   // Safariの一部の版は、zoomをかけた要素の座標を縮める前の単位で返すので、画面の単位に直す
+   const t=document.body.appendChild(document.createElement('div'));t.style.cssText='position:absolute;width:100px;zoom:.5';
+   const raw=t.getBoundingClientRect().width>75;t.remove();
+   const low=s=>{const e=s.lastElementChild;return Math.max(e.getBoundingClientRect().bottom*(raw&&e.style.zoom||1)-box.top-H,small||wide?e.scrollHeight-e.clientHeight:0)};
    for(const s of scenes){const e=s.lastElementChild;e.style.zoom='';
-    if(small||wide)for(let z=.96;low(s)>1&&z>=.8;z-=.04)e.style.zoom=z}   // 背の低いスマホでは、はみ出す窓だけ少し縮める
+    if(small||wide)for(let z=.96;low(s)>1&&z>=(wide?.6:.8);z-=.04)e.style.zoom=z}   // 背の低いスマホでは、はみ出す窓だけ少し縮める
    if(scenes.some(s=>low(s)>1)){side=false;root.className='flat';for(const s of scenes)s.lastElementChild.style.zoom=''}
   }
   $('track').style.transform='';
@@ -601,7 +605,8 @@ summary{cursor:pointer;font-weight:900;min-height:48px;display:list-item;line-he
  {const f=$('full'),show=()=>{f.hidden=self===top||!document.fullscreenEnabled||!!document.fullscreenElement};show();
   f.onclick=()=>document.documentElement.requestFullscreen({navigationUI:'hide'}).catch(()=>{f.hidden=true});
   document.addEventListener('fullscreenchange',()=>{show();setTimeout(()=>{rw=innerWidth;rh=innerHeight;layout()},250)})}
- addEventListener('resize',()=>{if(innerWidth!==rw||Math.abs(innerHeight-rh)>120){rw=innerWidth;rh=innerHeight;layout()}});
+ addEventListener('orientationchange',()=>setTimeout(()=>{rw=innerWidth;rh=innerHeight;layout()},400));   // 回転の途中の寸法で決めないよう、落ち着いてから測り直す
+ addEventListener('resize',()=>{if(innerWidth!==rw||Math.abs(innerHeight-rh)>(side?120:0)){rw=innerWidth;rh=innerHeight;layout()}});
  calm.addEventListener('change',layout);
  layout();document.fonts?.ready.then(layout);
  const h=location.hash&&$(location.hash.slice(1));if(h)visit(h,true);
