@@ -11,4 +11,4 @@
 
 ゲームの画像、ロゴ、文章の著作権は Harvest Game Farm にあります。無断での転載や再利用はご遠慮ください。
 
-書体は [Stick](https://github.com/fontworks-fonts/Stick)（SIL Open Font License 1.1）の一部を使っています。ライセンスは `img/stick-OFL.txt` にあります。
+書体は [M PLUS 1p](https://fonts.google.com/specimen/M+PLUS+1p)（SIL Open Font License 1.1）の一部を使っています。ライセンスは `img/mplus-OFL.txt` にあります。
