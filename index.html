@@ -2,7 +2,7 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>WYRM Plus｜ワイヤー１本で、成層圏を駆けろ。</title>
 <meta name="claude:search" content="Steam向け2Dワイヤーアクション「WYRM Plus（ワイアームプラス）」の紹介ページ。下へスクロールすると画面が左から右へ進み、主人公がレールにワイヤーをかけてスイングとジャンプを繰り返しながらゴールへ向かう。遊び方、特徴、価格に加え、アイテム６種、チェイン、全８ステージの攻略ガイドを載せたゲームのランディングページ。">
 <meta name="description" content="アンカーを飛ばして成層圏を駆ける、簡単操作のハイスピードワイヤーアクション。Steamで配信中。">
@@ -38,7 +38,7 @@ a{color:inherit}
 
 #full{position:fixed;z-index:8;right:12px;bottom:12px;width:48px;height:48px;padding:12px;border:0;border-radius:14px;background:rgba(11,7,20,.72);color:#fff;cursor:pointer}
 #full[hidden]{display:none}#full svg{display:block;width:24px;height:24px}
-header{position:fixed;z-index:9;inset:0 0 auto;min-height:60px;background:rgba(11,7,20,.97);display:flex;align-items:center;gap:0 24px;padding-inline:max(4vw,16px)}
+header{position:fixed;z-index:9;inset:0 0 auto;min-height:60px;background:rgba(11,7,20,.97);display:flex;align-items:center;gap:0 24px;padding:env(safe-area-inset-top) max(4vw,16px,env(safe-area-inset-right)) 0 max(4vw,16px,env(safe-area-inset-left))}
 header b{font-size:18px;font-weight:900;white-space:nowrap}
 #hud{margin-right:auto;font-size:15px;font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums;display:flex;align-items:center;gap:7px}
 #coins{min-width:3ch;text-align:left}
@@ -53,7 +53,7 @@ header .buy{padding:0 22px;font-size:15px;min-height:46px}
 
 .sky,canvas{position:absolute;pointer-events:none}
 /* 宇宙: 動かさず、地平線の弧まで1枚に収める。絵の上が足りない画面では、上下反転した絵を継ぐ */
-.sky{--h:max(34.12vw,40svh);--top:calc(57svh - .87*var(--h));inset:0;background:linear-gradient(transparent,#a6c6ef) 0 calc(var(--top) + .94*var(--h))/100% calc(.06*var(--h) + 1px) no-repeat,url(img/sky.jpg) 50% var(--top)/auto var(--h) no-repeat #a6c6ef}
+.sky{--h:max(34.12vw,40lvh);--top:calc(57lvh - .87*var(--h));inset:0;background:linear-gradient(transparent,#a6c6ef) 0 calc(var(--top) + .94*var(--h))/100% calc(.06*var(--h) + 1px) no-repeat,url(img/sky.jpg) 50% var(--top)/auto var(--h) no-repeat #a6c6ef}
 .sky::before{content:"";position:absolute;inset:0 0 auto;height:max(0px,calc(var(--top) + 1px));background:url(img/sky.jpg) 50% 100%/auto var(--h) no-repeat #04040c;transform:scaleY(-1);background-position:50% 0}
 canvas{inset:0;width:100%;height:100%}
 #glow{mix-blend-mode:screen;mix-blend-mode:plus-lighter}
@@ -92,7 +92,7 @@ dt{color:var(--soft)}dd{margin:0;font-weight:700}
 .foot span{color:var(--soft)}
 
 /* 攻略ガイド */
-#guide{position:relative;background:var(--night);padding:0 max(5vw,16px) 90px}
+#guide{position:relative;background:var(--night);padding:0 max(5vw,16px,env(safe-area-inset-right)) 90px max(5vw,16px,env(safe-area-inset-left))}
 .edge{position:absolute;inset:-9vw 0 auto;height:15vw;pointer-events:none;overflow-x:clip}
 .edge img{position:absolute;width:auto;max-width:none}
 #guide>section,#guide>.top{position:relative;max-width:1000px;margin:0 auto;padding-top:clamp(56px,8vw,104px)}
@@ -156,9 +156,10 @@ summary{cursor:pointer;font-weight:900;min-height:48px;display:list-item;line-he
 .flat .scene:first-child{max-width:none;padding:0}
 
 /* 横スクロール表示 */
-.side .stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;touch-action:pan-y}
+.side .stage{position:sticky;top:0;height:100vh;height:100lvh;overflow:hidden;touch-action:pan-y}
+.fit .scene{height:100svh!important}
 .side .track{position:absolute;inset:0 auto 0 0;display:flex;will-change:transform}
-.side .scene{flex:none;width:132vw;height:100%;padding:39svh 0 16px;display:grid;align-content:center;justify-items:center}
+.side .scene{flex:none;width:132vw;height:100vh;height:100dvh;padding:39svh 0 16px;display:grid;align-content:center;justify-items:center}
 .side .scene>*{width:min(1080px,88vw)}
 .side .scene:first-child{width:100vw;padding:60px 0 0;align-content:start}
 .side .scene:first-child>*{width:100%}
@@ -226,7 +227,7 @@ summary{cursor:pointer;font-weight:900;min-height:48px;display:list-item;line-he
  .side .scene{padding:31svh 0 6px}
  .side .scene:first-child{padding-top:56px}
  .side .art{height:38svh}
- .side .art .logo{width:62vw}.side .art .who{width:74vw}
+ .side .art .logo{width:62vw}.side .art .who{width:74vw;bottom:-11.5vw}
  .side .pic img{max-height:16svh}
  .side .track h1{font-size:22px}.side .track h2{font-size:18px}
  .side .lead h1,.side .lead p{max-width:84vw}
@@ -237,16 +238,16 @@ summary{cursor:pointer;font-weight:900;min-height:48px;display:list-item;line-he
 }
 /* 横持ちのスマホ: 窓は下寄せの低い形にして、左に絵、右に文 */
 @media(max-height:500px) and (orientation:landscape){
- header{min-height:48px}header .buy{min-height:44px}
+ header{min-height:46px}header .buy{min-height:40px;border-radius:14px}
  .side .track{font-size:14px;line-height:1.5}
  .side .scene,.side .scene:last-child{padding:38svh 0 8px}
  .side .scene>*{width:min(720px,84vw)}
- .side .scene:first-child{padding:48px 0 0}
+ .side .scene:first-child{padding:46px 0 0}
  .side .track h1{font-size:24px}.side .track h2{font-size:19px}
- .side .art{height:calc(52svh - 48px)}
- .side .art .logo{top:4%;left:max(5vw,16px);height:92%;width:auto}
- .side .art .who{top:0;bottom:auto;right:0;height:150%;width:auto}
- .side .lead{gap:5px;padding:4px max(5vw,16px)}
+ .side .art{height:calc(56svh - 46px)}
+ .side .art .logo{top:4%;left:max(5vw,16px,env(safe-area-inset-left));height:92%;width:auto}
+ .side .art .who{top:0;bottom:auto;right:0;height:128%;width:auto}
+ .side .lead{gap:5px;padding:4px max(5vw,16px,env(safe-area-inset-left))}
  .side .lead h1,.side .lead p{max-width:none}
  .side .panel p{margin-top:4px}
  .side .pic{display:grid;grid-template-columns:minmax(0,1fr);min-height:46svh}
@@ -260,6 +261,21 @@ summary{cursor:pointer;font-weight:900;min-height:48px;display:list-item;line-he
  .side .get .buy{margin-top:8px;min-height:44px}
  .side .track dl{font-size:13.5px;gap:0 14px}.side .foot{margin-top:0;font-size:14px}.side .foot span{display:none}
  .play::after{width:48px;height:48px}
+ .side .lead .buy{min-height:46px;font-size:16px;border-radius:15px}
+ .low .track .scene:not(:first-child){padding-top:36svh}
+ .low .track{font-size:13px;line-height:1.45}.low .track h1{font-size:22px}.low .track h2{font-size:17px}
+ .low .track .txt,.low .track .how{padding:8px 18px}
+ .low .track #play h2+p{display:none}
+ .low .track li b{font-size:14.5px}.low .track li p{font-size:12.5px}.low .track li{padding:4px 11px 6px}
+ .low .track .get{padding:8px 18px;gap:18px}.low .track .get .buy{min-height:40px;font-size:15px;border-radius:14px;margin-top:6px}
+ .low .track dl{font-size:12.5px;gap:0 12px}
+ .low .track .lead{gap:3px}.low .track .lead .buy{min-height:44px}
+ .low .track .play::after{width:40px;height:40px}
+}
+/* 幅の狭いiPhone（拡大表示の設定など） */
+@media(max-width:350px){
+ header{gap:8px;padding-inline:10px}header b{font-size:13px}#hud{font-size:12px;gap:5px}header nav{gap:8px}header nav a{font-size:13px}header .buy{padding-inline:13px}
+ .side .lead p{font-size:14px;letter-spacing:-.02em}
 }
 </style>
 </head>
@@ -407,7 +423,7 @@ summary{cursor:pointer;font-weight:900;min-height:48px;display:list-item;line-he
  const mini=document.createElement('canvas');mini.width=0;                 // 小さいクラゲ用の縮小画像
  const lerp=(a,b,t)=>a+(b-a)*t,cl=t=>Math.max(0,Math.min(1,t)),smooth=t=>{t=cl(t);return t*t*(3-2*t)};
  const bg=$('back').getContext('2d'),fg=$('front').getContext('2d'),gl=$('glow').getContext('2d');
- let XS,A0,N0,x0,x1,xe,xl,RY,LA,first,last,wave=0,drawn=0,coins=-1,W,H,wide=false,side=false,span=1,len=1,L,C,HALF,small,tile,lastY=-1,lastCam=0,lean=0;
+ let XS,A0,N0,x0,x1,xe,xl,RY,LA,first,last,wave=0,drawn=0,coins=-1,W,H,wide=false,side=false,span=1,len=1,L,C,HALF,small,tile,lastY=-1,lastCam=0,lean=0,S,U1=1;
  const SOLID={r:1,g:1};
  const FLY=3.92;                                            // フックせずに飛ぶ横の距離(ワイヤーの長さの倍数)
  const TH=.96;                                               // 振れ幅(ラジアン)
@@ -416,25 +432,29 @@ summary{cursor:pointer;font-weight:900;min-height:48px;display:list-item;line-he
   const past=side&&scrollY>len+LA+2?$('guide').getBoundingClientRect().top:null,keep=side?scrollY/len:0;
   W=document.documentElement.clientWidth;H=innerHeight;wide=H<=500&&W>H;small=W<=760&&!wide;
   side=!calm.matches&&H>=(wide?200:small?400:540);
-  root.className=side?'side':'flat';
+  {const p=document.body.appendChild(document.createElement('div'));p.style.cssText='position:absolute;height:100svh';S=p.offsetHeight||H;p.remove()}   // S: バーが出ているときの高さ
+  root.className=side?'side fit'+(wide&&S<310?' low':''):'flat';
   if(side){                                                  // 内容が高さに収まらなければ縦並びに戻す
    const box=$('stage').getBoundingClientRect();H=box.height;
    // Safariの一部の版は、zoomをかけた要素の座標を縮める前の単位で返すので、画面の単位に直す
    const t=document.body.appendChild(document.createElement('div'));t.style.cssText='position:absolute;width:100px;zoom:.5';
    const raw=t.getBoundingClientRect().width>75;t.remove();
-   const low=s=>{const e=s.lastElementChild;return Math.max(e.getBoundingClientRect().bottom*(raw&&e.style.zoom||1)-box.top-H,small||wide?e.scrollHeight-e.clientHeight:0)};
+   const low=s=>{const e=s.lastElementChild;return Math.max(e.getBoundingClientRect().bottom*(raw&&e.style.zoom||1)-box.top-S,small||wide?e.scrollHeight-e.clientHeight:0)};
    for(const s of scenes){const e=s.lastElementChild;e.style.zoom='';
     if(small||wide)for(let z=.96;low(s)>1&&z>=(wide?.6:.8);z-=.04)e.style.zoom=z}   // 背の低いスマホでは、はみ出す窓だけ少し縮める
-   if(scenes.some(s=>low(s)>1)){side=false;root.className='flat';for(const s of scenes)s.lastElementChild.style.zoom=''}
+   if(wide){const z=Math.min(...scenes.slice(1).map(s=>+s.lastElementChild.style.zoom||1));if(z<1)for(const s of scenes.slice(1))s.lastElementChild.style.zoom=z}   // 窓ごとに大きさが変わらないよう、縮め方をそろえる
+   root.classList.remove('fit');
+   if(!wide&&scenes.some(s=>low(s)>1)){side=false;root.className='flat';for(const s of scenes)s.lastElementChild.style.zoom=''}
   }
+  U1=wide?Math.min(1,H/400):1;                                 // 横持ちでは、主人公やレールの間隔も画面の高さに合わせる
   $('track').style.transform='';
   if(!side){$('run').style.height='';return}
   span=$('track').scrollWidth-W;
   len=span*(small?Math.max(1.6,H*.75/W):wide?.7:1);LA=H*.45;
   $('run').style.height=len+LA+H+'px';
-  L=Math.min(H*.155,140);HALF=L*Math.sin(TH);
+  L=Math.min(S*(wide?.17:.155),140);HALF=L*Math.sin(TH);
   // コース: スタートライン → 中継機からはじまるレール → ブースト装置
-  xl=W*1.11;xe=span+base(span);RY=H*(small?H<620?.225:.255:.29);
+  xl=W*1.11;xe=span+base(span);RY=S*(wide?.36:small?S<620?.225:.255:.29);
   x0=Math.ceil(W*(small?1.4:1.27)/G())*G();x1=Math.floor((xe-L*2.4)/G())*G();
   A0=x0+G()*.45;{const z=x1-G()*.4-A0;N0=Math.max(1,Math.round(z/(HALF*2+L*FLY)));C=z/N0}
   {let c=0;while(base(c)<-50&&c<W*2)c+=4;XS=c+base(c)}     // 主人公が左端に現れる位置
@@ -446,11 +466,11 @@ summary{cursor:pointer;font-weight:900;min-height:48px;display:list-item;line-he
   dirty=true;
  }
  // 世界座標xでのレールの高さ
- const G=()=>small?230:320;
- function railY(x){const f=((x/G())%1+1)%1;return H*(small?.125:.15)+Math.sin(x/390)*H*.018+Math.sin(Math.PI*f)*14}
+ const G=()=>small?230:320*U1;
+ function railY(x){const f=((x/G())%1+1)%1;return S*(small?.125:wide?.235:.15)+Math.sin(x/390)*S*.018+Math.sin(Math.PI*f)*14*U1}
  const base=c=>W*lerp(-.14,small?.5:.4,smooth(c/W/(small?1.4:1)));  // 主人公の画面内での位置
  // 主人公の姿勢は進んだ距離だけで決まるので、戻れば巻き戻る
- const grip=()=>small?40:46;                                 // 手から体の中心まで
+ const grip=()=>small?40:46*U1;                                 // 手から体の中心まで
  const hang=(i,th)=>{const ax=A0+i*C,B=grip(),y=railY(ax);return{x:ax+Math.sin(th)*(L+B),y:y+Math.cos(th)*(L+B),rot:-th,th,ax,ay:y,step:th<-.5?0:1}};
  // 空中: aからbへ。前後の短い区間だけ体を伸ばし、間は丸まって回る。nがあれば次のレールへ手を伸ばす
  function fly(X,xa,xb,a,b,r0,r1,arc,n){
@@ -519,7 +539,7 @@ summary{cursor:pointer;font-weight:900;min-height:48px;display:list-item;line-he
   }
   gl.globalAlpha=1;gl.canvas.style.display=lit||me||q>0?'':'none';
   // ブースト装置の奥側と、縮んでいく光の輪
-  const rx=xe-cam,z=H*(small?.25:.3)/480,inRing=(c,f)=>{c.save();c.translate(rx,RY);c.rotate(AIM-Math.PI/2);f(c);c.restore()};
+  const rx=xe-cam,z=S*(small?.25:wide?.36:.3)/480,inRing=(c,f)=>{c.save();c.translate(rx,RY);c.rotate(AIM-Math.PI/2);f(c);c.restore()};
   const shine=(c,i,x,w,h,o)=>{if(o<=0||!i.ok)return;c.globalAlpha=Math.min(1,o);c.globalCompositeOperation='lighter';c.drawImage(i,x-w/2,-h/2,w,h);c.globalAlpha=1;c.globalCompositeOperation='source-over'};
   const seen=rx<W+300;
   if(seen)inRing(bg,c=>{if(ring[0].ok)c.drawImage(ring[0],-272*z,-282*z,441*z,699*z);for(let k=0;k<3;k++){const t=(wave/34+k/3)%1,s=540*z*(1-t);shine(c,gate,0,s*.5,s,t)}});
@@ -536,7 +556,7 @@ summary{cursor:pointer;font-weight:900;min-height:48px;display:list-item;line-he
   for(let k=Math.ceil(a/G());k*G()<=b;k++){const q=k*G()-cam,y=railY(k*G());if(node.ok)g.drawImage(node,q-27,y-17,54,49);g.fillStyle='rgba(111,224,164,.5)';g.beginPath();g.ellipse(q,y-7,13,7,0,0,7);g.fill()}
   // 粒子(エルヴニウム)
   const st=C/8,c0=Math.ceil((A0-HALF)/st),got=Math.max(0,Math.floor(X/st)-c0+1);
-  for(let j=Math.max(c0,Math.ceil(X/st+.2));j*st<Math.min(cam+W+20,xe-L*.6);j++){const[x,y]=body(pose(j*st));g.beginPath();g.arc(x-cam,y,6,0,7);g.fillStyle='#fff';g.fill();g.strokeStyle='#ff2f92';g.lineWidth=3.5;g.stroke()}
+  for(let j=Math.max(c0,Math.ceil(X/st+.2));j*st<Math.min(cam+W+20,xe-L*.6);j++){const[x,y]=body(pose(j*st));g.beginPath();g.arc(x-cam,y,6*U1,0,7);g.fillStyle='#fff';g.fill();g.strokeStyle='#ff2f92';g.lineWidth=3.5;g.stroke()}
   // 残像: ゲームと同じく、一定間隔でその場に残って薄れる
   const figure=(g,m,x,rot)=>person(g,x,m.y,rot,m.th,m.ball);
   if(me){
