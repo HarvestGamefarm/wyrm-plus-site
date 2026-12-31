@@ -446,7 +446,7 @@ summary{cursor:pointer;font-weight:900;min-height:48px;display:list-item;line-he
    root.classList.remove('fit');
    if(!wide&&scenes.some(s=>low(s)>1)){side=false;root.className='flat';for(const s of scenes)s.lastElementChild.style.zoom=''}
   }
-  U1=wide?Math.min(1,H/400):1;                                 // 横持ちでは、主人公やレールの間隔も画面の高さに合わせる
+  U1=wide?Math.min(1,H/400)*.62:1;                                 // 横持ちでは、主人公やレールの間隔も画面の高さに合わせる
   $('track').style.transform='';
   if(!side){$('run').style.height='';return}
   span=$('track').scrollWidth-W;
@@ -539,7 +539,7 @@ summary{cursor:pointer;font-weight:900;min-height:48px;display:list-item;line-he
   }
   gl.globalAlpha=1;gl.canvas.style.display=lit||me||q>0?'':'none';
   // ブースト装置の奥側と、縮んでいく光の輪
-  const rx=xe-cam,z=S*(small?.25:wide?.36:.3)/480,inRing=(c,f)=>{c.save();c.translate(rx,RY);c.rotate(AIM-Math.PI/2);f(c);c.restore()};
+  const rx=xe-cam,z=S*(small?.25:wide?.29:.3)/480,inRing=(c,f)=>{c.save();c.translate(rx,RY);c.rotate(AIM-Math.PI/2);f(c);c.restore()};
   const shine=(c,i,x,w,h,o)=>{if(o<=0||!i.ok)return;c.globalAlpha=Math.min(1,o);c.globalCompositeOperation='lighter';c.drawImage(i,x-w/2,-h/2,w,h);c.globalAlpha=1;c.globalCompositeOperation='source-over'};
   const seen=rx<W+300;
   if(seen)inRing(bg,c=>{if(ring[0].ok)c.drawImage(ring[0],-272*z,-282*z,441*z,699*z);for(let k=0;k<3;k++){const t=(wave/34+k/3)%1,s=540*z*(1-t);shine(c,gate,0,s*.5,s,t)}});
@@ -551,12 +551,12 @@ summary{cursor:pointer;font-weight:900;min-height:48px;display:list-item;line-he
     for(let k=Math.max(Math.floor(a/20),Math.ceil(x0/20));k*20<b;k++){const x=k*20,y=railY(x),e=(railY(x+20)-y)/20;
      g.setTransform(D,D*e,0,D,(x-cam)*D,y*D);g.drawImage(i.tile,(((x/z-shift)%w)+w)%w,0,20/z,h,0,-h*z/2,20.5,h*z)}
     home(g)};
-   g.imageSmoothingEnabled=true;strip(rail,.8,0);strip(glow,.75,wave);
+   g.imageSmoothingEnabled=true;strip(rail,.8*U1,0);strip(glow,.75*U1,wave);
   }
-  for(let k=Math.ceil(a/G());k*G()<=b;k++){const q=k*G()-cam,y=railY(k*G());if(node.ok)g.drawImage(node,q-27,y-17,54,49);g.fillStyle='rgba(111,224,164,.5)';g.beginPath();g.ellipse(q,y-7,13,7,0,0,7);g.fill()}
+  for(let k=Math.ceil(a/G());k*G()<=b;k++){const q=k*G()-cam,y=railY(k*G());if(node.ok)g.drawImage(node,q-27*U1,y-17*U1,54*U1,49*U1);g.fillStyle='rgba(111,224,164,.5)';g.beginPath();g.ellipse(q,y-7*U1,13*U1,7*U1,0,0,7);g.fill()}
   // 粒子(エルヴニウム)
   const st=C/8,c0=Math.ceil((A0-HALF)/st),got=Math.max(0,Math.floor(X/st)-c0+1);
-  for(let j=Math.max(c0,Math.ceil(X/st+.2));j*st<Math.min(cam+W+20,xe-L*.6);j++){const[x,y]=body(pose(j*st));g.beginPath();g.arc(x-cam,y,6*U1,0,7);g.fillStyle='#fff';g.fill();g.strokeStyle='#ff2f92';g.lineWidth=3.5;g.stroke()}
+  for(let j=Math.max(c0,Math.ceil(X/st+.2));j*st<Math.min(cam+W+20,xe-L*.6);j++){const[x,y]=body(pose(j*st));g.beginPath();g.arc(x-cam,y,wide?4.2:6,0,7);g.fillStyle='#fff';g.fill();g.strokeStyle='#ff2f92';g.lineWidth=wide?2.5:3.5;g.stroke()}
   // 残像: ゲームと同じく、一定間隔でその場に残って薄れる
   const figure=(g,m,x,rot)=>person(g,x,m.y,rot,m.th,m.ball);
   if(me){
