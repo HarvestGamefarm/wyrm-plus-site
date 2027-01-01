@@ -278,8 +278,13 @@ summary{cursor:pointer;font-weight:900;min-height:48px;display:list-item;line-he
 @media(max-width:350px){header .buy em{display:none}header .buy .st{width:24px;height:24px;margin:0}}
 /* 攻略ガイドで、画面の上からぶら下がるパイソン */
 #hang{position:fixed;z-index:8;top:0;left:0;pointer-events:none;visibility:hidden}
+/* 左端にパイソンの通り道を空け、文字と重ならないようにする */
+#guide{--lane:124px;padding-left:max(var(--lane),5vw)}
+@media(max-width:760px){#guide{--lane:38px;padding-right:14px}}
+@media(max-height:500px) and (orientation:landscape){#guide{--lane:calc(max(16px,env(safe-area-inset-left)) + 44px);padding-right:max(5vw,16px,env(safe-area-inset-right))}}
 /* 幅の狭いiPhone（拡大表示の設定など） */
 @media(max-width:350px){
+ #guide .item h3{font-size:18.5px;letter-spacing:-.02em}#guide summary{font-size:15px;letter-spacing:-.03em}
  header{gap:8px;padding-inline:10px}header b{font-size:13px}#hud{font-size:12px;gap:5px}header nav{gap:8px}header nav a{font-size:13px}header .buy{padding-inline:13px}
  .side .lead p{font-size:14px;letter-spacing:-.02em}
 }
@@ -613,18 +618,18 @@ summary{cursor:pointer;font-weight:900;min-height:48px;display:list-item;line-he
    hv+=((on?1:0)-hd)*(on?.012:.02)*f;hv*=(on?.9:.8)**f;hd=Math.max(0,hd+hv*f);
    hw+=(-ha*.006+Math.max(-30,Math.min(30,dy))*.00004)*f;hw*=.95**f;ha=Math.max(-.2,Math.min(.2,ha+hw*f));
   }
-  const vw=document.documentElement.clientWidth,low=innerHeight<=500,R=low?27:vw<=760?34:56,D=Math.min(2,devicePixelRatio||1),bar=document.querySelector('header').offsetHeight,
+  const vw=document.documentElement.clientWidth,low=innerHeight<=500,R=low?27:vw<=760?25:56,D=Math.min(2,devicePixelRatio||1),bar=document.querySelector('header').offsetHeight,
    w=Math.round(R*5),h=Math.round(bar+R*5),key=[vw,w,h,D].join();
   const c=$('hang');
   if(key!==hs){hs=key;c.width=w*D;c.height=h*D;c.style.width=w+'px';c.style.height=h+'px';
-   const b=document.querySelector('.items').getBoundingClientRect();hx2=vw<=760||low?vw-(low?parseFloat(getComputedStyle(document.querySelector('header')).paddingRight)+R*.6:R*1.05):b.right-Math.min(250,b.width*.24);   // 広い画面では、説明文と値段のあいだ
+hx2=document.querySelector('.items').getBoundingClientRect().left-(low?34:vw<=760?26:88);
    c.style.left=Math.round(hx2-w/2)+'px';c.style.visibility='visible'}
   const a=ha+(calm.matches?0:Math.sin(now/900)*.05),ax=w/2,ay=bar-R*.5,l=(hd*(R*1.5+R*2.9))-R*2.9,k=R/grip(),B=R;
   const px=ax+Math.sin(a)*l,py=ay+Math.cos(a)*l;            // 手の位置
   hg.setTransform(D,0,0,D,0,0);hg.clearRect(0,0,w,h);
   if(l>0){const bow=Math.sin(a)*l*.25;hg.beginPath();hg.moveTo(ax,ay);hg.quadraticCurveTo((ax+px)/2+bow,(ay+py)/2,px,py);hg.lineCap='round';
    hg.strokeStyle='rgba(11,7,20,.7)';hg.lineWidth=3.4;hg.stroke();hg.strokeStyle='#fff';hg.lineWidth=1.3;hg.stroke()}
-  hg.save();hg.translate(px+Math.sin(a)*B,py+Math.cos(a)*B);hg.scale(-k,k);person(hg,0,0,a,-a*1.2,false);hg.restore();
+  hg.save();hg.translate(px+Math.sin(a)*B,py+Math.cos(a)*B);hg.scale(k,k);person(hg,0,0,a,-a*1.2,false);hg.restore();
  }
  function tick(now){
   dangle(now);
