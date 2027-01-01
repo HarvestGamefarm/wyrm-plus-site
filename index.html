@@ -3,16 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>WYRM Plus｜ワイヤー１本で、成層圏を駆けろ。</title>
+<title>WYRM Plus｜超高速のストラトスフィア</title>
 <meta name="claude:search" content="Steam向け2Dワイヤーアクション「WYRM Plus（ワイアームプラス）」の紹介ページ。下へスクロールすると画面が左から右へ進み、主人公がレールにワイヤーをかけてスイングとジャンプを繰り返しながらゴールへ向かう。遊び方、特徴、価格に加え、アイテム６種、チェイン、全８ステージの攻略ガイドを載せたゲームのランディングページ。">
-<meta name="description" content="アンカーを飛ばして成層圏を駆ける、簡単操作のハイスピードワイヤーアクション。Steamで配信中。">
+<meta name="description" content="成層圏を疾走する、簡単操作のハイスピードワイヤーアクション。Steamで配信中。">
 <!-- リンクを貼ったときのカード表示。置き場所を変えたら、下の2つのURLも直す -->
 <meta property="og:url" content="https://harvestgamefarm.github.io/wyrm-plus-site/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Harvest Game Farm">
 <meta property="og:locale" content="ja_JP">
-<meta property="og:title" content="WYRM Plus｜ワイヤー１本で、成層圏を駆けろ。">
-<meta property="og:description" content="アンカーを飛ばして成層圏を駆ける、簡単操作のハイスピードワイヤーアクション。Steamで配信中。">
+<meta property="og:title" content="WYRM Plus｜超高速のストラトスフィア">
+<meta property="og:description" content="成層圏を疾走する、簡単操作のハイスピードワイヤーアクション。Steamで配信中。">
 <meta property="og:image" content="https://harvestgamefarm.github.io/wyrm-plus-site/img/card.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -272,6 +272,10 @@ summary{cursor:pointer;font-weight:900;min-height:48px;display:list-item;line-he
  .low .track .lead{gap:3px}.low .track .lead .buy{min-height:44px}
  .low .track .play::after{width:40px;height:40px}
 }
+.buy .st{width:1.35em;height:1.35em;fill:currentColor;flex:none;margin-right:.5em}header .buy em{font-style:normal}
+.end small{flex-basis:100%;font-size:13px;line-height:1.6;color:var(--soft)}
+@media(max-width:400px){header .buy{padding-inline:12px}header .buy .st{margin-right:.35em}}
+@media(max-width:350px){header .buy em{display:none}header .buy .st{width:24px;height:24px;margin:0}}
 /* 幅の狭いiPhone（拡大表示の設定など） */
 @media(max-width:350px){
  header{gap:8px;padding-inline:10px}header b{font-size:13px}#hud{font-size:12px;gap:5px}header nav{gap:8px}header nav a{font-size:13px}header .buy{padding-inline:13px}
@@ -280,11 +284,12 @@ summary{cursor:pointer;font-weight:900;min-height:48px;display:list-item;line-he
 </style>
 </head>
 <body class="flat">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="steam" viewBox="0 0 24 24"><path d="M11.979 0C5.678 0 .511 4.86.022 11.037l6.432 2.658c.545-.371 1.203-.59 1.912-.59.063 0 .125.004.188.006l2.861-4.142V8.91c0-2.495 2.028-4.524 4.524-4.524 2.494 0 4.524 2.031 4.524 4.527s-2.03 4.525-4.524 4.525h-.105l-4.076 2.911c0 .052.004.105.004.159 0 1.875-1.515 3.396-3.39 3.396-1.635 0-3.016-1.173-3.331-2.727L.436 15.27C1.862 20.307 6.486 24 11.979 24c6.627 0 11.999-5.373 11.999-12S18.605 0 11.979 0zM7.54 18.21l-1.473-.61c.262.543.714.999 1.314 1.25 1.297.539 2.793-.076 3.332-1.375.263-.63.264-1.319.005-1.949s-.75-1.121-1.377-1.383c-.624-.26-1.29-.249-1.878-.03l1.523.63c.956.4 1.409 1.5 1.009 2.455-.397.957-1.497 1.41-2.454 1.012H7.54zm11.415-9.303c0-1.662-1.353-3.015-3.015-3.015-1.665 0-3.015 1.353-3.015 3.015 0 1.665 1.35 3.015 3.015 3.015 1.663 0 3.015-1.35 3.015-3.015zm-5.273-.005c0-1.252 1.013-2.266 2.265-2.266 1.249 0 2.266 1.014 2.266 2.266 0 1.251-1.017 2.265-2.266 2.265-1.253 0-2.265-1.014-2.265-2.265z"/></symbol></svg>
 <header>
  <b>WYRM Plus</b>
  <div id="hud" aria-hidden="true"><span id="dist"></span><i></i>×<span id="coins">0</span></div>
  <a href="#play">遊び方</a><a href="#stages">特徴</a><a href="#goal">価格</a><a class="keep" href="#guide">攻略</a>
- <a class="buy" href="https://store.steampowered.com/app/4221430/WYRM_Plus/?utm_source=website&amp;utm_medium=header" aria-label="Steamで見る">Steam<span>で見る</span></a>
+ <a class="buy" href="https://store.steampowered.com/app/4221430/WYRM_Plus/?utm_source=website&amp;utm_medium=header" aria-label="Steamで見る"><svg class="st" viewBox="0 0 24 24" aria-hidden="true"><use href="#steam"/></svg><em>Steam</em><span>で見る</span></a>
 </header>
 <button id="full" type="button" aria-label="全画面で見る" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M3 9V3h6M15 3h6v6M21 15v6h-6M9 21H3v-6"/></svg></button>
 <div id="run"><div class="stage" id="stage">
@@ -295,23 +300,23 @@ summary{cursor:pointer;font-weight:900;min-height:48px;display:list-item;line-he
  <main class="track" id="track">
   <section class="scene" id="start">
    <div class="art"><img class="who" src="img/python.webp" alt="赤いスーツを着た主人公パイソン" width="947" height="654"><img class="logo" src="img/logo.webp" alt="WYRM Plus" width="1000" height="457"></div>
-   <div class="lead"><h1>ワイヤー１本で、成層圏を駆けろ。</h1><p>フックして、スイングして、ジャンプ。簡単操作で楽しめるハイスピードワイヤーアクション。</p>
-   <div class="row"><a class="buy" href="https://store.steampowered.com/app/4221430/WYRM_Plus/?utm_source=website&amp;utm_medium=title">Steamで見る</a><a href="#story" id="go">スクロールで出発</a></div></div>
+   <div class="lead"><h1>ワイヤーひとつで成層圏を駆け抜けろ</h1><p>フック・スイング・ジャンプ！<br>簡単操作で楽しめるハイスピードワイヤーアクション</p>
+   <div class="row"><a class="buy" href="https://store.steampowered.com/app/4221430/WYRM_Plus/?utm_source=website&amp;utm_medium=title"><svg class="st" viewBox="0 0 24 24" aria-hidden="true"><use href="#steam"/></svg>Steamで見る</a><a href="#story" id="go">スクロールでスタート</a></div></div>
   </section>
   <section class="scene" id="story"><div class="panel pic">
    <a class="play" href="https://www.youtube.com/watch?v=2RIIjBSTCtA" aria-label="トレーラーをYouTubeで見る"><img src="img/sc01.jpg" alt="ブースターから光を噴いて加速する場面" width="1600" height="900"></a>
-   <div class="txt"><h2>危険な作業は、人気スポーツになった。</h2><p>成層圏に浮かぶ希少な粒子「エルヴニウム」。ワイヤーでそれを集める者たちは「ワイアーム」と呼ばれる。</p><a href="https://www.youtube.com/watch?v=JKEKIus2qEg">プレイ画面の紹介動画</a></div>
+   <div class="txt"><h2>高所作業が生んだ<br>大人気エクストリーム<span style="white-space:nowrap">スポーツ</span></h2><p>成層圏に浮かぶ希少粒子「エルヴニウム」<br>それを集める者たちを人は「ワイアーム」と呼ぶ</p><a href="https://www.youtube.com/watch?v=JKEKIus2qEg">プレイ画面の紹介動画</a></div>
   </div></section>
   <section class="scene" id="play"><div class="panel how">
-   <h2>使うのは１ボタン。問われるのはタイミング。</h2><p>雲の上のコースから落ちないように、アンカーを飛ばして進みます。</p>
-   <ol id="steps"><li><b>フック</b><p>頭上のレールにアンカーを飛ばす。</p></li><li><b>スイング</b><p>振り子の勢いで速度をつける。</p></li><li><b>ジャンプ</b><p>切り離して飛び出し、次のレールへ。</p></li></ol>
+   <h2>１ボタンのタイミングを極めろ</h2><p>コースから落ちないように、アンカーを飛ばして進もう</p>
+   <ol id="steps"><li><b>フック</b><p>レールにアンカーを飛ばす</p></li><li><b>スイング</b><p>振り子の勢いで速度をつける</p></li><li><b>ジャンプ</b><p>離して飛んで次のレールへ</p></li></ol>
   </div></section>
-  <section class="scene" id="stages"><div class="panel pic"><img src="img/sc02.jpg" alt="飛行船が浮かぶ雲海でスイングする主人公" width="1600" height="900"><div class="txt"><h2>シームレスな全８ステージ</h2><p>コースの起伏とギミックを読み、止まることなくゴールまで駆け抜けます。</p></div></div></section>
-  <section class="scene" id="shop"><div class="panel pic"><img src="img/shop.jpg" alt="アイテムを選ぶショップ画面" width="1600" height="900"><div class="txt"><h2>安全重視か、スピード重視か</h2><p>集めたエルヴニウムでアイテムを購入。やり直しの回数を増やす、好きな角度にアンカーを撃つなど、自分のスタイルに合わせて選べます。</p></div></div></section>
-  <section class="scene" id="ranking"><div class="panel pic"><img src="img/sc05.jpg" alt="リングを抜けて加速する場面" width="1600" height="900"><div class="txt"><h2>１秒を削る、オンラインランキング</h2><p>まずは完走。その先はタイムアタック。世界中のプレイヤーと記録を競えます。</p></div></div></section>
+  <section class="scene" id="stages"><div class="panel pic"><img src="img/sc02.jpg" alt="飛行船が浮かぶ雲海でスイングする主人公" width="1600" height="900"><div class="txt"><h2>シームレスな全８ステージ</h2><p>特徴的なステージが次々に立ちはだかる<br>コースとギミックを見極め、ゴールを目指そう</p></div></div></section>
+  <section class="scene" id="shop"><div class="panel pic"><img src="img/shop.jpg" alt="アイテムを選ぶショップ画面" width="1600" height="900"><div class="txt"><h2>プレイスタイルにあわせて<br>カスタマイズ</h2><p>集めたエルヴニウムでアイテムを購入<br>コンティニューの追加、アンカーの強化など<br>自分のスタイルを追求しよう</p></div></div></section>
+  <section class="scene" id="ranking"><div class="panel pic"><img src="img/sc05.jpg" alt="リングを抜けて加速する場面" width="1600" height="900"><div class="txt"><h2>白熱のオンラインランキング</h2><p>完走しても終わりじゃない！<br>タイムアタックで世界中のプレイヤーと記録を競おう</p></div></div></section>
   <section class="scene" id="goal"><div class="panel get">
-   <div><h2>さあ、飛び出そう。</h2><p>iOSで生まれた「WYRM」を、Steam向けに大幅リニューアルしました。</p><a class="buy" href="https://store.steampowered.com/app/4221430/WYRM_Plus/?utm_source=website&amp;utm_medium=goal">Steamで見る</a></div>
-   <div><dl><dt>ジャンル</dt><dd>ワイヤーアクション × スピードランレース</dd><dt>機種</dt><dd>PC（Steam）</dd><dt>価格</dt><dd>600円</dd><dt>操作</dt><dd>マウス、ゲームパッド</dd><dt>言語</dt><dd>日本語、英語</dd></dl>
+   <div><h2>さあ、飛び出そう！</h2><p>iOSで生まれた「WYRM」をSteam向けに大幅リニューアルしました</p><a class="buy" href="https://store.steampowered.com/app/4221430/WYRM_Plus/?utm_source=website&amp;utm_medium=goal"><svg class="st" viewBox="0 0 24 24" aria-hidden="true"><use href="#steam"/></svg>Steamで見る</a></div>
+   <div><dl><dt>ジャンル</dt><dd>ワイヤーアクション × スピードランレース</dd><dt>機種</dt><dd>PC（Steam）</dd><dt>価格</dt><dd>定価600円</dd><dt>操作</dt><dd>マウス、ゲームパッド</dd><dt>言語</dt><dd>日本語、英語</dd></dl>
    <div class="foot"><a href="#guide">攻略ガイドを読む</a><a href="https://x.com/HarvestGameFarm">公式X</a><span>© Harvest Game Farm</span></div></div>
   </div></section>
  </main>
@@ -319,20 +324,20 @@ summary{cursor:pointer;font-weight:900;min-height:48px;display:list-item;line-he
 </div></div>
 <article id="guide">
  <div class="edge" aria-hidden="true"><img src="img/cloud1.webp" alt="" style="left:-6%;height:92%;top:4%"><img src="img/cloud3.webp" alt="" style="right:-5%;height:96%"><img src="img/cloud2.webp" alt="" style="left:27%;height:88%;top:14%"><img src="img/cloud1.webp" alt="" style="left:44%;height:100%;top:2%"></div>
- <div class="top"><h2>攻略ガイド</h2><p>チェインのつなぎ方、アイテム選び、ステージギミック、全８ステージの見どころ。</p>
+ <div class="top"><h2>パイソンの攻略ガイド</h2><p>ようオレだ！奥の深いワイアームの世界へようこそ<br>プレイのコツを伝授していくから、ありがたく拝聴しとけよ！</p>
   <nav class="jump" aria-label="攻略ガイドの目次"><a href="#g-chain">チェイン</a><a href="#g-items">アイテム</a><a href="#g-gim">ギミック</a><a href="#g-help">困ったとき</a><a href="#g-map">ステージ</a></nav></div>
 
- <section id="g-chain"><h2>チェインをつなぐ</h2><p>スピードに乗ってジャンプを続けると、チェインが増えます。３の倍数で、進む勢いが約２割増す大ジャンプ。まわりのエルヴニウムもまとめて集まります。</p>
+ <section id="g-chain"><h2>チェインをつなぐ</h2><p>スピードに乗ってジャンプを続けると、チェインが増えていく<br>３の倍数で加速が1.2倍の大ジャンプが出るぞ！<br>このときエルヴニウムの吸引力も強まるから一石二鳥だな</p>
   <ol class="pips" aria-label="1から30までのチェイン。3の倍数で大ジャンプ"><li></li><li></li><li class="b"><b>3</b></li><li></li><li></li><li class="b"><b>6</b></li><li></li><li></li><li class="b"><b>9</b></li><li></li><li></li><li class="b"><b>12</b></li><li></li><li></li><li class="b"><b>15</b></li><li></li><li></li><li class="b"><b>18</b></li><li></li><li></li><li class="b"><b>21</b></li><li></li><li></li><li class="b"><b>24</b></li><li></li><li></li><li class="b"><b>27</b></li><li></li><li></li><li class="b x"><b>30</b></li></ol>
-  <ul class="facts"><li><b>増える</b><span>十分なスピードで、アンカーを外してジャンプしたとき。</span></li><li><b>途切れる</b><span>遅いままジャンプしたとき。ぶら下がったまま５秒たったとき。ぶら下がっている間に、スピードが落ちすぎたとき。</span></li></ul>
-  <details><summary>30チェインで何が起きる？</summary><p>コンティニューが１回増えます。60、90チェインでも同じです。つなぎ続けるほど、失敗できる回数が増えていきます。</p></details></section>
+  <ul class="facts"><li><b>成功条件</b><span>十分なスピードを出してジャンプすれば良い<br>言うのは簡単だがコツを掴むまでは練習だな</span></li><li><b>失敗条件</b><span>スピードが足りなかったり、いつまでも飛ばないでいると途切れちまう<br>勢いとタイミングが大事だ！</span></li></ul>
+  <details><summary>30チェインのボーナスとは？</summary><p>な～んとコンティニューが１回貰えちゃうんだ<br>60、90チェインでも貰えるぜ</p></details></section>
 
- <section id="g-items"><h2>アイテム</h2><p>集めたエルヴニウムと、ショップで交換します。装備できるのは３つまで。使ってもなくなりません。</p>
+ <section id="g-items"><h2>アイテム</h2><p>集めたエルヴニウムとショップで交換できるぜ<br>ルールの関係で装備できるのは３つまでだ<br>使っても減らないからガンガン試してみな</p>
  <div class="items">
-  <div class="item"><img src="img/item-continue.webp" alt="" width="128" height="128" loading="lazy"><h3>コンティニュー</h3><div class="cost"><i></i>250</div><p>ドローンを呼ぶ、チェックポイントからやり直す。この２つに使える回数が、最初は２回つきます。強化は１段階250で１回ずつ増え、最大10回。</p></div>
-  <div class="item"><img src="img/item-free.webp" alt="" width="128" height="128" loading="lazy"><h3>フリーアングル</h3><div class="cost"><i></i>300</div><p>左スティックやマウスで、好きな角度にアンカーを放てます。進む向き以外にあるレールも狙えます。</p></div>
-  <div class="item"><img src="img/item-slow.webp" alt="" width="128" height="128" loading="lazy"><h3>バレットタイム</h3><div class="cost"><i></i>300</div><p>長押しで時間がゆっくりになります。効くのは約２秒で、少しずつ元の速さに戻ります。フックのタイミングを取りやすくなります。</p></div>
-  <div class="item"><img src="img/item-gather.webp" alt="" width="128" height="128" loading="lazy"><h3>マグネット</h3><div class="cost"><i></i>1,000</div><p>エルヴニウムを引き寄せる範囲が広がります。スピードが出ていなくても集めやすく、高いアイテムを買う前の準備に向いています。</p></div>
+  <div class="item"><img src="img/item-continue.webp" alt="" width="128" height="128" loading="lazy"><h3>コンティニュー</h3><div class="cost"><i></i>250</div><p>ドローンを呼んだりリトライできる回数が増えるぜ<br>最初は２回、強化すると１回ずつ増えて最大10回まで強化可能だ</p></div>
+  <div class="item"><img src="img/item-free.webp" alt="" width="128" height="128" loading="lazy"><h3>フリーアングル</h3><div class="cost"><i></i>300</div><p>左スティックやマウスで好きな角度にアンカーを撃てるぞ<br>こいつはかなり玄人向きだから、慣れてきたら使ってみると良い</p></div>
+  <div class="item"><img src="img/item-slow.webp" alt="" width="128" height="128" loading="lazy"><h3>バレットタイム</h3><div class="cost"><i></i>300</div><p>長押しで２秒間、時間をスローに感じる事ができる<br>タイミングが計りやすくなるから、様々な場面で活躍するぞ</p></div>
+  <div class="item"><img src="img/item-gather.webp" alt="" width="128" height="128" loading="lazy"><h3>マグネット</h3><div class="cost"><i></i>1,000</div><p>エルヴニウムを吸引する範囲が広がるぜ<br>スピードが出ていなくても集めやすく、高いアイテムを買う前の準備に向いています。</p></div>
   <div class="item"><img src="img/item-slider.webp" alt="" width="128" height="128" loading="lazy"><h3>レールスライド</h3><div class="cost"><i></i>1,250</div><p>フックすると、ワイヤーの上を滑ります。長押しでその場に留まれます。扱いは難しめ、加速力は段違いです。</p></div>
   <div class="item"><img src="img/item-long.webp" alt="" width="128" height="128" loading="lazy"><h3>ロングアンカー</h3><div class="cost"><i></i>3,000</div><p>アンカーが届く距離が伸びます。一番高価ですが、ぜひ手に入れたい一品です。</p></div>
  </div></section>
@@ -365,7 +370,7 @@ summary{cursor:pointer;font-weight:900;min-height:48px;display:list-item;line-he
   <li><img src="img/st8.webp" alt="嵐で暗くなった空をリングへ向かって飛ぶ主人公" width="880" height="495" loading="lazy"><div><h3>８　旅路の果て</h3><span class="m">12,265m</span><p>ゴール直前で嵐が待ち受けます。</p></div></li>
  </ol></section>
 
- <section class="end"><a class="buy" href="https://store.steampowered.com/app/4221430/WYRM_Plus/?utm_source=website&amp;utm_medium=guide">Steamで見る</a><a href="#start">最初に戻る</a></section>
+ <section class="end"><a class="buy" href="https://store.steampowered.com/app/4221430/WYRM_Plus/?utm_source=website&amp;utm_medium=guide"><svg class="st" viewBox="0 0 24 24" aria-hidden="true"><use href="#steam"/></svg>Steamで見る</a><a href="#start">最初に戻る</a><small>© 2027 Valve Corporation. SteamおよびSteamロゴは、米国およびその他の国におけるValve Corporationの商標または登録商標です。</small></section>
 </article>
 <script>
 {
