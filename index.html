@@ -611,7 +611,7 @@ summary{cursor:pointer;font-weight:900;min-height:48px;display:list-item;line-he
   if(calm.matches){hd=on?1:0;ha=0}
   else{                                                      // 伸び縮みは軽いばね、揺れはスクロールの勢いを受ける振り子
    hv+=((on?1:0)-hd)*(on?.012:.02)*f;hv*=(on?.9:.8)**f;hd=Math.max(0,hd+hv*f);
-   hw+=(-ha*.006+Math.max(-50,Math.min(50,dy))*.00022)*f;hw*=.975**f;ha=Math.max(-.6,Math.min(.6,ha+hw*f));
+   hw+=(-ha*.006+Math.max(-30,Math.min(30,dy))*.00004)*f;hw*=.95**f;ha=Math.max(-.2,Math.min(.2,ha+hw*f));
   }
   const vw=document.documentElement.clientWidth,low=innerHeight<=500,R=low?27:vw<=760?34:56,D=Math.min(2,devicePixelRatio||1),bar=document.querySelector('header').offsetHeight,
    w=Math.round(R*5),h=Math.round(bar+R*5),key=[vw,w,h,D].join();
