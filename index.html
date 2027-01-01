@@ -310,19 +310,23 @@ html.movie{overflow:hidden}
 #movie div{display:flex;justify-content:space-between;align-items:center;margin-top:8px}
 #movie a,#movie button{min-height:44px;padding:0 6px;display:inline-flex;align-items:center;font:inherit;font-size:16px;color:#fff;background:none;border:0;cursor:pointer;text-decoration:underline;text-underline-offset:5px}
 #movie button{font-weight:800}
-/* 左右の矢印 */
-.hop{display:none;position:absolute;z-index:4;top:54svh;width:48px;height:88px;margin:-44px 0 0;padding:0;border:1px solid rgba(255,255,255,.55);border-radius:14px;background:rgba(18,12,34,.78);color:#fff;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background .15s,opacity .2s}
-.side .hop{display:grid;place-items:center}
+/* 左右の矢印: 画面の端を上から下まで押せる。普段は矢印だけを薄く出し、押すと範囲がうっすら光る */
+.hop{--w:min(160px,(100vw - min(1080px,88vw))/2 - 6px);display:none;position:absolute;z-index:4;inset:0 auto 0 0;width:var(--w);margin:0;padding:0;border:0;background:none;color:#fff;cursor:pointer;touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+#next{inset:0 0 0 auto}
+.side .hop{display:block}
 .side .hop[hidden]{display:none}
-.hop svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s}
-#prev{left:max(8px,1.6vw)}#next{right:max(8px,1.6vw)}
+.hop::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(255,255,255,.34),rgba(255,255,255,.14));box-shadow:inset -1px 0 rgba(255,255,255,.4);opacity:0;transition:opacity .45s}
+#next::before{transform:scaleX(-1)}
+.hop:active::before,.hop.lit::before{opacity:1;transition-duration:.05s}
+.hop svg{position:absolute;top:54svh;left:50%;width:34px;height:34px;margin:-17px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;opacity:.6;filter:drop-shadow(0 0 2px #0b0714) drop-shadow(0 0 5px #0b0714);transition:opacity .2s,transform .2s}
+.hop:active svg,.hop.lit svg{opacity:1}
+@media(hover:hover){.hop:hover svg{opacity:1}}
+.hop:focus-visible{outline-offset:-4px}
 #next.down svg{transform:rotate(90deg)}
-@media(hover:hover){.hop:hover{background:#d81b72}}
-.hop:active{background:#d81b72}
 @media(max-width:760px),(max-height:500px) and (orientation:landscape){
- .hop{width:32px;height:72px;margin-top:-36px}.hop svg{width:20px;height:20px}
- #prev{left:calc(env(safe-area-inset-left)*.6);border-left:0;border-radius:0 12px 12px 0}
- #next{right:calc(env(safe-area-inset-right)*.6);border-right:0;border-radius:12px 0 0 12px}
+ .hop{--w:min(38px,9.6vw)}.hop svg{width:24px;height:24px;margin:-12px}
+ #prev{width:calc(env(safe-area-inset-left)*.5 + var(--w))}#next{width:calc(env(safe-area-inset-right)*.5 + var(--w))}
+ #prev svg{left:auto;right:calc(var(--w)/2)}#next svg{left:calc(var(--w)/2)}
 }
 </style>
 </head>
@@ -688,7 +692,7 @@ hx2=document.querySelector('.items').getBoundingClientRect().left-(low?38:vw<=76
  const current=()=>{let k=0,m=1e9;scenes.forEach((s,i)=>{const d=Math.abs((i?target(s):0)-scrollY);if(d<m){m=d;k=i}});return k};
  const hop=d=>{const i=current()+d;visit(i<scenes.length?scenes[Math.max(0,i)]:$('guide'))};
  let aim=-1,aimed=0;                                       // 続けて押したら、動いている途中でもその分だけ先へ送る
- for(const[b,d]of[['prev',-1],['next',1]])$(b).onclick=()=>{const n=scenes.length,i=Math.max(0,Math.min(n,(performance.now()-aimed<900?aim:current())+d));aim=i;aimed=performance.now();visit(i<n?scenes[i]:$('guide'))};
+ for(const[b,d]of[['prev',-1],['next',1]]){const e=$(b);let t;e.addEventListener('pointerdown',()=>{clearTimeout(t);e.classList.add('lit');t=setTimeout(()=>e.classList.remove('lit'),220)});e.onclick=()=>{const n=scenes.length,i=Math.max(0,Math.min(n,(performance.now()-aimed<900?aim:current())+d));aim=i;aimed=performance.now();visit(i<n?scenes[i]:$('guide'))}}
  const arrows=()=>{const k=current(),e=k===scenes.length-1,x=$('next');$('prev').hidden=!k;if(x.classList.contains('down')!==e){x.classList.toggle('down',e);x.setAttribute('aria-label',e?'攻略ガイドへ':'次の場面へ')}};
  document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(a){e.preventDefault();visit($(a.hash.slice(1)))}});
  addEventListener('keydown',e=>{if(side&&scrollY<=len+LA+2&&!e.altKey&&!e.ctrlKey&&!e.metaKey&&(e.key==='ArrowRight'||e.key==='ArrowLeft')){e.preventDefault();hop(e.key==='ArrowRight'?1:-1)}});
