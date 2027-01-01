@@ -714,19 +714,10 @@ hx2=document.querySelector('.items').getBoundingClientRect().left-(low?38:vw<=76
  const visit=(s,fast)=>{if(!s)return;if(side&&scenes.includes(s))scrollTo({top:s===scenes[0]?0:target(s),behavior:fast?'auto':'smooth'});else s.scrollIntoView()};
  const current=()=>{let k=0,m=1e9;scenes.forEach((s,i)=>{const d=Math.abs((i?target(s):0)-scrollY);if(d<m){m=d;k=i}});return k};
  const hop=d=>{const i=current()+d;visit(i<scenes.length?scenes[Math.max(0,i)]:$('guide'))};
- // 左右の矢印: 場面、ガイドの見出しの順に送る。画面に収まらない見出しは、途中の項目の頭で止めながら進む
+ // 左右の矢印: 場面、ガイドの見出しの順に、1回でひとつずつ送る
  const stops=()=>{
-  const top=e=>e.getBoundingClientRect().top+scrollY,off=document.querySelector('header').offsetHeight+12,view=innerHeight-off,max=document.documentElement.scrollHeight-innerHeight,a=scenes.map((s,i)=>i?target(s):0);
-  for(const s of document.querySelectorAll('#guide>.top,#guide>section')){
-   const end=s.getBoundingClientRect().bottom+scrollY,parts=[...s.querySelectorAll(':scope>*,.items>*,.gim>*,.help>*,.map>*')].filter((e,i,l)=>!l.some(c=>c!==e&&e.contains(c))).map(e=>[top(e),e.getBoundingClientRect().bottom+scrollY]).sort((a,b)=>a[0]-b[0]);
-   let y=top(s.querySelector('h2')||s)-off;a.push(y);
-   while(end>y+off+view+4){
-    const n=parts.find(p=>p[1]>y+off+view-4&&p[0]>y+off+24);     // まだ全部は見えていない最初の項目
-    const go=n?n[0]-off-y:view*.85;                             // 途中までしか見えていない項目は、その頭から
-    y=go>view*.35?y+Math.min(go,view*.95):Math.min(n[1]-off-view+14,y+view*.85);   // 背の高い項目は、残りの部分を見せる
-    y=Math.min(y,end-off-view+14);a.push(y);               // 見出しの終わりが見えた所で止め、次の見出しへはみ出さない
-   }
-  }
+  const off=document.querySelector('header').offsetHeight+12,max=document.documentElement.scrollHeight-innerHeight,
+   a=[...scenes.map((s,i)=>i?target(s):0),...[...document.querySelectorAll('#guide>.top,#guide>section')].map(s=>(s.querySelector('h2')||s).getBoundingClientRect().top+scrollY-off)];
   return a.map(y=>Math.round(Math.min(y,max))).filter((y,i,a)=>!i||y>a[i-1]+20);
  };
  let ready=false,aim=0,aimed=-1e4;                                     // 続けて押したら、動いている途中でもその分だけ先へ送る
