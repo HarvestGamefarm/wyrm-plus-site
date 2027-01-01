@@ -294,9 +294,10 @@ summary{cursor:pointer;font-weight:900;min-height:48px;display:list-item;line-he
 #guide{--lane:124px;padding-left:max(var(--lane),5vw)}
 @media(max-width:760px){#guide{--lane:38px;padding-right:14px}}
 @media(max-height:500px) and (orientation:landscape){#guide{--lane:calc(max(16px,env(safe-area-inset-left)) + 44px);padding-right:max(5vw,16px,env(safe-area-inset-right))}}
+@media(max-width:760px){#guide .name{gap:10px}#guide .name h2{font-size:min(6.1vw,28px)}#guide .name h2 span{white-space:nowrap}#guide .name img{flex:none;width:58px;height:auto}}
 /* 幅の狭いiPhone（拡大表示の設定など） */
 @media(max-width:350px){
- #guide .item h3{font-size:18.5px;letter-spacing:-.02em}#guide summary{font-size:15px;letter-spacing:-.03em}
+ #guide .item h3{font-size:18.5px;letter-spacing:-.02em}#guide summary{font-size:15px;letter-spacing:-.03em}#guide .gim h3{font-size:19px;letter-spacing:-.03em;white-space:nowrap}
  header{gap:8px;padding-inline:10px}header b{font-size:13px}#hud{font-size:12px;gap:5px}header nav{gap:8px}header nav a{font-size:13px}header .buy{padding-inline:13px}
  .side .lead p{font-size:14px;letter-spacing:-.02em}
 }
@@ -340,7 +341,7 @@ html.movie{overflow:hidden}
   </div></section>
   <section class="scene" id="stages"><div class="panel pic"><img src="img/sc02.jpg" alt="飛行船が浮かぶ雲海でスイングする主人公" width="1600" height="900"><div class="txt"><h2>シームレスな全８ステージ</h2><p>特徴的なステージが次々に立ちはだかる<br>コースとギミックを見極め、ゴールを目指そう</p></div></div></section>
   <section class="scene" id="shop"><div class="panel pic"><img src="img/shop.jpg" alt="アイテムを選ぶショップ画面" width="1600" height="900"><div class="txt"><h2>プレイスタイルにあわせて<br>カスタマイズ</h2><p>集めたエルヴニウムでアイテムを購入<br>コンティニューの追加、アンカーの強化など<br>自分のスタイルを追求しよう</p></div></div></section>
-  <section class="scene" id="ranking"><div class="panel pic"><img src="img/sc05.jpg" alt="リングを抜けて加速する場面" width="1600" height="900"><div class="txt"><h2>白熱のオンラインランキング</h2><p>完走しても終わりじゃない！<br>タイムアタックで世界中のプレイヤーと記録を競おう</p></div></div></section>
+  <section class="scene" id="ranking"><div class="panel pic"><img src="img/sc05.jpg" alt="リングを抜けて加速する場面" width="1600" height="900"><div class="txt"><h2>白熱のオンラインランキング</h2><p>ゴールしても終わりじゃない！<br>タイムアタックで世界中のプレイヤーと記録を競おう</p></div></div></section>
   <section class="scene" id="goal"><div class="panel get">
    <div><h2>さあ、飛び出そう！</h2><p>iOSで生まれた「WYRM」をSteam向けに大幅リニューアルしました</p><a class="buy" href="https://store.steampowered.com/app/4221430/WYRM_Plus/?utm_source=website&amp;utm_medium=goal"><svg class="st" viewBox="0 0 24 24" aria-hidden="true"><use href="#steam"/></svg>Steamで見る</a></div>
    <div><dl><dt>ジャンル</dt><dd>ワイヤーアクション × スピードランレース</dd><dt>機種</dt><dd>PC（Steam）</dd><dt>価格</dt><dd>定価600円</dd><dt>操作</dt><dd>マウス、ゲームパッド</dd><dt>言語</dt><dd>日本語、英語</dd></dl>
@@ -358,44 +359,44 @@ html.movie{overflow:hidden}
  <section id="g-chain"><h2>チェインをつなぐ</h2><p>スピードに乗ってジャンプを続けると、チェインが増えていく<br>３の倍数で加速が1.2倍の大ジャンプが出るぞ！<br>このときエルヴニウムの吸引力も強まるから一石二鳥だな</p>
   <ol class="pips" aria-label="1から30までのチェイン。3の倍数で大ジャンプ"><li></li><li></li><li class="b"><b>3</b></li><li></li><li></li><li class="b"><b>6</b></li><li></li><li></li><li class="b"><b>9</b></li><li></li><li></li><li class="b"><b>12</b></li><li></li><li></li><li class="b"><b>15</b></li><li></li><li></li><li class="b"><b>18</b></li><li></li><li></li><li class="b"><b>21</b></li><li></li><li></li><li class="b"><b>24</b></li><li></li><li></li><li class="b"><b>27</b></li><li></li><li></li><li class="b x"><b>30</b></li></ol>
   <ul class="facts"><li><b>成功条件</b><span>十分なスピードを出してジャンプすれば良い<br>言うのは簡単だがコツを掴むまでは練習だな</span></li><li><b>失敗条件</b><span>スピードが足りなかったり、いつまでも飛ばないでいると途切れちまう<br>勢いとタイミングが大事だ！</span></li></ul>
-  <details><summary>30チェインのボーナスとは？</summary><p>な～んとコンティニューが１回貰えちゃうんだ<br>60、90チェインでも貰えるぜ</p></details></section>
+  <details><summary>30チェインのボーナスとは？</summary><p>な～んとコンティニューが１回貰えるんだ<br>60チェインと90チェインでも貰えちゃうぜ</p></details></section>
 
  <section id="g-items"><h2>アイテム</h2><p>集めたエルヴニウムとショップで交換できるぜ<br>ルールの関係で装備できるのは３つまでだ<br>使っても減らないからガンガン試してみな</p>
  <div class="items">
   <div class="item"><img src="img/item-continue.webp" alt="" width="128" height="128" loading="lazy"><h3>コンティニュー</h3><div class="cost"><i></i>250</div><p>ドローンを呼んだりリトライできる回数が増えるぜ<br>最初は２回、強化すると１回ずつ増えて最大10回まで強化可能だ</p></div>
   <div class="item"><img src="img/item-free.webp" alt="" width="128" height="128" loading="lazy"><h3>フリーアングル</h3><div class="cost"><i></i>300</div><p>左スティックやマウスで好きな角度にアンカーを撃てるぞ<br>こいつはかなり玄人向きだから、慣れてきたら使ってみると良い</p></div>
   <div class="item"><img src="img/item-slow.webp" alt="" width="128" height="128" loading="lazy"><h3>バレットタイム</h3><div class="cost"><i></i>300</div><p>長押しで２秒間、時間をスローに感じる事ができる<br>タイミングが計りやすくなるから、様々な場面で活躍するぞ</p></div>
-  <div class="item"><img src="img/item-gather.webp" alt="" width="128" height="128" loading="lazy"><h3>マグネット</h3><div class="cost"><i></i>1,000</div><p>エルヴニウムを吸引する範囲が広がるぜ<br>スピードが出ていなくても集めやすく、高いアイテムを買う前の準備に向いています。</p></div>
-  <div class="item"><img src="img/item-slider.webp" alt="" width="128" height="128" loading="lazy"><h3>レールスライド</h3><div class="cost"><i></i>1,250</div><p>フックすると、ワイヤーの上を滑ります。長押しでその場に留まれます。扱いは難しめ、加速力は段違いです。</p></div>
-  <div class="item"><img src="img/item-long.webp" alt="" width="128" height="128" loading="lazy"><h3>ロングアンカー</h3><div class="cost"><i></i>3,000</div><p>アンカーが届く距離が伸びます。一番高価ですが、ぜひ手に入れたい一品です。</p></div>
+  <div class="item"><img src="img/item-gather.webp" alt="" width="128" height="128" loading="lazy"><h3>マグネット</h3><div class="cost"><i></i>1,000</div><p>オレのお気に入り！エルヴニウムを吸引する範囲が広がるんだ<br>最初に手に入れておくと後々アイテム集めが楽になるぜ</p></div>
+  <div class="item"><img src="img/item-slider.webp" alt="" width="128" height="128" loading="lazy"><h3>レールスライド</h3><div class="cost"><i></i>1,250</div><p>こいつはとんだじゃじゃ馬さ。使いこなしたら一人前だな<br>アンカーが滑って加速するんだ。長押しでホールドもできるぞ</p></div>
+  <div class="item"><img src="img/item-long.webp" alt="" width="128" height="128" loading="lazy"><h3>ロングアンカー</h3><div class="cost"><i></i>3,000</div><p>シンプルにアンカーが長くなるから買って損はないぜ</p></div>
  </div></section>
 
- <section id="g-gim"><h2>ステージギミック</h2><p>コースには、レールのほかにもさまざまな仕掛けがあります。味方につければ、記録が大きく縮みます。</p>
+ <section id="g-gim"><h2>ステージギミック</h2><p>コースにはさまざまな仕掛けがある<br>厄介だが上手く利用すればがっつりタイムを短縮できるぜ！</p>
  <ol class="gim">
-  <li><img src="img/hook-turbo.webp" alt="" loading="lazy"><div><h3>ターボフック</h3><span class="m">全ステージ</span><p>つかまると、振れる向きへ強く加速します。勢いがつけば、そのままぐるりと一回転。</p></div></li>
-  <li><img src="img/gim-ring.webp" alt="" loading="lazy"><div><h3>ブーストリング</h3><span class="m">全ステージ</span><p>くぐると、どこから入ってもリングの向きへ撃ち出されます。大型のリングはさらに速く、８面には連続で並びます。</p></div></li>
-  <li><img src="img/jelly.webp" alt="" loading="lazy"><div><h3>風船クラゲ</h3><span class="m">７面に群生</span><p>ぶつかると跳ね返されます。落ちる方向へ弾かれることもあるので、見つけたらドローンを呼ぶ準備を。</p></div></li>
-  <li><img src="img/drone.webp" alt="" loading="lazy"><div><h3>コース上のドローン</h3><span class="m">全ステージ</span><p>回収すると、コンティニューが１回増えます。体が届かなくても、アンカーを当てれば取れます。</p></div></li>
+  <li><img src="img/hook-turbo.webp" alt="" loading="lazy"><div><h3>ターボフック</h3><span class="m">全ステージ</span><p>これにアンカーを掛けると凄い勢いで回転するんだ<br>タイミングをミスらなきゃ強い味方になるぜ</p></div></li>
+  <li><img src="img/gim-ring.webp" alt="" loading="lazy"><div><h3>リングブースター</h3><span class="m">全ステージ</span><p>こいつを通るとリングの方向に一定速度で打ち出される<br>ありがたいときもあるが、スピードが乗ってると邪魔になったり<span style="white-space:nowrap">するんだよな……</span></p></div></li>
+  <li><img src="img/jelly.webp" alt="" loading="lazy"><div><h3>風船クラゲ</h3><span class="m">７面に群生</span><p>コースにこいつらを放置してる主催者は何を考えてんだ！？<br>触ると跳ね返されるから落ち着いて対応するんだ。ドローンを<span style="white-space:nowrap">用意しときな</span></p></div></li>
+  <li><img src="img/drone.webp" alt="" loading="lazy"><div><h3>野良ドローン</h3><span class="m">全ステージ</span><p>回収したら自由に使って良いルールになっているから、なるべく回収しておきたいな<br>アンカーを飛ばして取る事もできるぜ</p></div></li>
  </ol></section>
 
- <section id="g-help"><div class="name"><h2>困ったとき</h2><img src="img/trophy.webp" alt="緑の竜のぬいぐるみ" width="405" height="457" loading="lazy"></div><div class="help">
-  <div><h3>スピードが出ない</h3><p>落下の勢いを使ってスイングします。減速しても、ぶら下がっていればまた加速できます。動くワイヤーは、速度を活かしも殺しもします。</p></div>
-  <div><h3>すぐ落ちてしまう</h3><p>落ちきる前にドローンを呼びます。いつでも呼べるように構えておくのがコツです。バレットタイムも助けになります。</p></div>
-  <div><h3>先へ進めない</h3><p>まずコンティニューの強化を。コース上でドローンを見つけたら回収します。使える回数が１回増え、アンカーを当てても取れます。</p></div>
-  <div><h3>高いアイテムに手が届かない</h3><p>先にマグネットを交換します。スピードを上げるほど、エルヴニウムはさらに寄ってきます。</p></div>
-  <div><h3>ドローンを間違えて呼んだ</h3><p>つかまる前なら、ドローンのボタンを押し続けると帰ってもらえます。使った回数も戻ります。</p></div>
+ <section id="g-help"><div class="name"><h2>困ったとき～<span style="display:inline-block">教えてパイソン先生！</span></h2><img src="img/trophy.webp" alt="緑の竜のぬいぐるみ" width="405" height="457" loading="lazy"></div><div class="help">
+  <div><h3>Q.スピードが出ません！</h3><p>A.落下の勢いを利用して振り子の原理で加速するんだ<br>慣れないうちはしばらく練習してみると良い<br>そのうち自然とできるようになるぜ</p></div>
+  <div><h3>Q.すぐ落ちてしまいます！</h3><p>A.レールにフックするときは、事前にアンカーを出しておくと良いぜ<br>それと落ちたらすぐにドローンを呼べるように構えておこう<br>バレットタイムを使うのもオススメだな</p></div>
+  <div><h3>Q.先へ進めない……</h3><p>A.まずはコンティニューを強化していこう<br>野良ドローンも優先して回収するんだ<br>そのうち上達してどんどん進めるようになるぞ</p></div>
+  <div><h3>Q.クラゲを何とかしてくれませんか？</h3><p>A.焼いて食うと案外美味いらしいぜ<br>冗談は置いといて、ドローンを構えておく事だな<br>それと跳ね方によっては役に立つときもあるんだ</p></div>
+  <div><h3>Q.ドローンを間違えて呼んじゃった！</h3><p>A.つかまる前ならドローンボタンを長押しすればキャンセルできる<br>キャンセル料も掛からないからおトクさ</p></div>
  </div></section>
 
- <section id="g-map"><div class="duo"><div><h2>全８ステージ</h2><p>コースは一本道でつながっています。数字は、スタートからそのステージに入るまでの距離です。各ステージの入口がチェックポイントです。</p></div><img src="img/drone.webp" alt="プロペラで飛ぶ赤いドローン" width="450" height="450" loading="lazy"></div>
+ <section id="g-map"><div class="duo"><div><h2>ステージ紹介</h2><p>ステージの特徴とスタートからの距離を紹介するぜ<br>当然だが後半ほど手強くなってくるからな</p></div><img src="img/drone.webp" alt="プロペラで飛ぶ赤いドローン" width="450" height="450" loading="lazy"></div>
  <ol class="map">
-  <li><img src="img/st1.webp" alt="気球の観覧席の上を進む主人公" width="880" height="495" loading="lazy"><div><h3>１　上空10kmのランデヴー</h3><span class="m">スタート</span><p>気球に乗った観客が見守る出発点。まずはフック、スイング、ジャンプのリズムをつかみます。</p></div></li>
-  <li><div class="wait">画像準備中</div><div><h3>２　星と雲の水平線</h3><span class="m">1,570m</span><p>長めのステージ。途中の3,233m地点にもチェックポイントがあります。</p></div></li>
-  <li><img src="img/st3.webp" alt="飛行船が並ぶ空域でスイングする主人公" width="880" height="495" loading="lazy"><div><h3>３　螺旋の分かれ道</h3><span class="m">4,219m</span><p>飛行船だけが入れる空域です。</p></div></li>
-  <li><div class="wait">画像準備中</div><div><h3>４　銀河航路を辿って</h3><span class="m">5,184m</span></div></li>
-  <li><div class="wait">画像準備中</div><div><h3>５　試しの門</h3><span class="m">6,784m</span><p>多くの挑戦者がふるい落とされる難所。コンティニューを残して入りたいところです。</p></div></li>
-  <li><img src="img/st6.webp" alt="大きな風船クラゲのそばでレールを進む主人公" width="880" height="495" loading="lazy"><div><h3>６　慈悲の女神</h3><span class="m">8,168m</span><p>穏やかで、エルヴニウムも多い空域。ここでしっかり集めます。</p></div></li>
-  <li><img src="img/st7.webp" alt="頭上に巨大なクラゲが浮かぶ中を加速する主人公" width="880" height="495" loading="lazy"><div><h3>７　生命の循環</h3><span class="m">9,673m</span><p>風船クラゲの群生地。見つけたら、ドローンを呼ぶ準備を。途中の10,938m地点にもチェックポイントがあります。</p></div></li>
-  <li><img src="img/st8.webp" alt="嵐で暗くなった空をリングへ向かって飛ぶ主人公" width="880" height="495" loading="lazy"><div><h3>８　旅路の果て</h3><span class="m">12,265m</span><p>ゴール直前で嵐が待ち受けます。</p></div></li>
+  <li><img src="img/st1.webp" alt="気球の観覧席の上を進む主人公" width="880" height="495" loading="lazy"><div><h3>１　上空10kmのランデヴー</h3><span class="m">スタート</span><p>にぎやかなスタート地点だ<br>まずはここで操作に慣れていくんだな</p></div></li>
+  <li><div class="wait">画像準備中</div><div><h3>２　星と雲の水平線</h3><span class="m">1,570m</span><p>長いステージだが上手くやれば一気に短縮できる<br>上達の見せどころだ</p></div></li>
+  <li><img src="img/st3.webp" alt="飛行船が並ぶ空域でスイングする主人公" width="880" height="495" loading="lazy"><div><h3>３　螺旋の分かれ道</h3><span class="m">4,219m</span><p>だんだんステージが複雑になってきたな<br>コース取りを間違えないように気をつけろ</p></div></li>
+  <li><div class="wait">画像準備中</div><div><h3>４　銀河航路を辿って</h3><span class="m">5,184m</span><p>船をイメージしたオシャレなステージらしいが<br>動くレールに振り回されると立往生さ</p></div></li>
+  <li><div class="wait">画像準備中</div><div><h3>５　試しの門</h3><span class="m">6,784m</span><p>本格的に牙を剥いてきたぜ<br>ここを越えられるようになったら一人前だな</p></div></li>
+  <li><img src="img/st6.webp" alt="大きな風船クラゲのそばでレールを進む主人公" width="880" height="495" loading="lazy"><div><h3>６　慈悲の女神</h3><span class="m">8,168m</span><p>ここは名前通りの休憩ポイントだ<br>じっくり準備したければドローンを忘れずに回収しよう</p></div></li>
+  <li><img src="img/st7.webp" alt="頭上に巨大なクラゲが浮かぶ中を加速する主人公" width="880" height="495" loading="lazy"><div><h3>７　生命の循環</h3><span class="m">9,673m</span><p>クラゲだらけのこの場所だけは思い出したくもないな<br>慣れないうちはドローンで切り抜けてしまうのも手だ<br>意外なショートカットも隠れているから探してくれ</p></div></li>
+  <li><img src="img/st8.webp" alt="嵐で暗くなった空をリングへ向かって飛ぶ主人公" width="880" height="495" loading="lazy"><div><h3>８　旅路の果て</h3><span class="m">12,265m</span><p>ここさえ乗り切れば念願のゴールさ<br>最後まで気を抜かず大胆かつ慎重に駆け抜けろ！</p></div></li>
  </ol></section>
 
  <section class="end"><a class="buy" href="https://store.steampowered.com/app/4221430/WYRM_Plus/?utm_source=website&amp;utm_medium=guide"><svg class="st" viewBox="0 0 24 24" aria-hidden="true"><use href="#steam"/></svg>Steamで見る</a><a href="#start">最初に戻る</a><small>© 2027 Valve Corporation. SteamおよびSteamロゴは、米国およびその他の国におけるValve Corporationの商標または登録商標です。</small></section>
