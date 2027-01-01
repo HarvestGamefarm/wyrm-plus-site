@@ -716,14 +716,15 @@ hx2=document.querySelector('.items').getBoundingClientRect().left-(low?38:vw<=76
  const hop=d=>{const i=current()+d;visit(i<scenes.length?scenes[Math.max(0,i)]:$('guide'))};
  // 左右の矢印: 場面、ガイドの見出しの順に送る。画面に収まらない見出しは、途中の項目の頭で止めながら進む
  const stops=()=>{
-  const top=e=>e.getBoundingClientRect().top+scrollY,off=document.querySelector('header').offsetHeight+12,view=S-off,max=document.documentElement.scrollHeight-innerHeight,a=scenes.map((s,i)=>i?target(s):0);
+  const top=e=>e.getBoundingClientRect().top+scrollY,off=document.querySelector('header').offsetHeight+12,view=innerHeight-off,max=document.documentElement.scrollHeight-innerHeight,a=scenes.map((s,i)=>i?target(s):0);
   for(const s of document.querySelectorAll('#guide>.top,#guide>section')){
-   const end=s.getBoundingClientRect().bottom+scrollY,parts=[...s.querySelectorAll(':scope>*,.items>*,.gim>*,.help>*,.map>*')].map(e=>[top(e),e.getBoundingClientRect().bottom+scrollY]).sort((a,b)=>a[0]-b[0]);
+   const end=s.getBoundingClientRect().bottom+scrollY,parts=[...s.querySelectorAll(':scope>*,.items>*,.gim>*,.help>*,.map>*')].filter((e,i,l)=>!l.some(c=>c!==e&&e.contains(c))).map(e=>[top(e),e.getBoundingClientRect().bottom+scrollY]).sort((a,b)=>a[0]-b[0]);
    let y=top(s.querySelector('h2')||s)-off;a.push(y);
    while(end>y+off+view+4){
     const n=parts.find(p=>p[1]>y+off+view-4&&p[0]>y+off+24);     // まだ全部は見えていない最初の項目
-    const big=parts.find(p=>p[0]<=y+off+24&&p[1]>y+off+view+4&&p[1]-p[0]<view*1.9);   // 1画面より少し長い項目は、下端まで見せてから次へ
-    y=big?big[1]-off-view+6:Math.min(n?n[0]-off:1e9,y+view*.85);a.push(y);
+    const go=n?n[0]-off-y:view*.85;                             // 途中までしか見えていない項目は、その頭から
+    y=go>view*.35?y+Math.min(go,view*.95):Math.min(n[1]-off-view+14,y+view*.85);   // 背の高い項目は、残りの部分を見せる
+    y=Math.min(y,end-off-view+14);a.push(y);               // 見出しの終わりが見えた所で止め、次の見出しへはみ出さない
    }
   }
   return a.map(y=>Math.round(Math.min(y,max))).filter((y,i,a)=>!i||y>a[i-1]+20);
