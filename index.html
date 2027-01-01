@@ -311,7 +311,7 @@ html.movie{overflow:hidden}
 #movie a,#movie button{min-height:44px;padding:0 6px;display:inline-flex;align-items:center;font:inherit;font-size:16px;color:#fff;background:none;border:0;cursor:pointer;text-decoration:underline;text-underline-offset:5px}
 #movie button{font-weight:800}
 /* 左右の矢印: 画面の端を上から下まで押せる。普段は矢印だけを薄く出し、押すと範囲がうっすら光る */
-.hop{--w:min(160px,(100vw - min(1080px,88vw))/2 - 6px);display:none;position:absolute;z-index:4;inset:0 auto 0 0;width:var(--w);margin:0;padding:0;border:0;background:none;color:#fff;cursor:pointer;touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+.hop{--w:min(160px,(100vw - min(1080px,88vw))/2 - 6px);display:none;position:fixed;z-index:7;inset:0 auto 0 0;width:var(--w);margin:0;padding:0;border:0;background:none;color:#fff;cursor:pointer;touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
 #next{inset:0 0 0 auto}
 .side .hop{display:block}
 .side .hop[hidden]{display:none}
@@ -322,11 +322,34 @@ html.movie{overflow:hidden}
 .hop:active svg,.hop.lit svg{opacity:1}
 @media(hover:hover){.hop:hover svg{opacity:1}}
 .hop:focus-visible{outline-offset:-4px}
-#next.down svg{transform:rotate(90deg)}
+#next.down svg,#prev.up svg{transform:rotate(90deg)}
 @media(max-width:760px),(max-height:500px) and (orientation:landscape){
  .hop{--w:min(38px,9.6vw)}.hop svg{width:24px;height:24px;margin:-12px}
  #prev{width:calc(env(safe-area-inset-left)*.5 + var(--w))}#next{width:calc(env(safe-area-inset-right)*.5 + var(--w))}
  #prev svg{left:auto;right:calc(var(--w)/2)}#next svg{left:calc(var(--w)/2)}
+}
+/* 攻略ガイドの中では、本文の余白の幅だけを使う */
+.hop.v{--w:min(160px,max(4.8vw,(100vw - 1000px)/2 - 6px))}
+@media(max-width:760px){.hop.v{--w:24px}.hop.v svg{width:20px;height:20px;margin:-10px}#guide{padding-right:24px}}
+@media(max-height:500px) and (orientation:landscape){.hop.v{--w:34px}#guide{padding-right:max(5vw,34px,env(safe-area-inset-right))}
+ #next.v{width:max(5vw,34px,env(safe-area-inset-right))}#next.v svg{left:50%}}
+@media(max-height:500px) and (orientation:landscape){.map li{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:18px;align-items:start}.map{gap:26px}}
+/* スマホのタイトル画面 */
+.lead span{white-space:nowrap}
+@media(max-width:760px) and (orientation:portrait){                /* 縦: 主人公を大きく、ロゴを胸元に重ね、全体を下に寄せる */
+ #start .art{--u:min(1vw,(100svh - 318px)/80);height:calc(var(--u)*80)}
+ #start .art .who{top:0;bottom:auto;right:calc(50% - var(--u)*59);width:calc(var(--u)*112);height:auto}
+ #start .art .logo{top:auto;bottom:0;left:calc(50% - var(--u)*44);width:calc(var(--u)*88);height:auto;filter:drop-shadow(0 0 6px #0b0714) drop-shadow(0 2px 14px rgba(11,7,20,.9))}
+ .side .scene:first-child{height:100svh;align-content:end;padding-bottom:min(1.5svh,14px)}
+ .side #start .lead{padding-block:6px 0;gap:6px}.side #start .row{gap:2px 20px}
+}
+@media(max-height:500px) and (orientation:landscape){              /* 横: 主人公を画面の高さいっぱいに使う */
+ #start{position:relative}
+ #start .art{position:static;overflow:visible;height:calc(51svh - 46px)}
+ #start .art .who{z-index:-1;top:50px;right:-5vw;width:min(54vw,118vh);width:min(54vw,118lvh);height:auto}
+ #start .art .logo{top:calc(46px + 2svh);height:calc(48svh - 42px)}
+ .hop:not(.v) svg{top:74svh}
+ #start .lead{position:relative}
 }
 </style>
 </head>
@@ -347,7 +370,7 @@ html.movie{overflow:hidden}
  <main class="track" id="track">
   <section class="scene" id="start">
    <div class="art"><img class="who" src="img/python.webp" alt="赤いスーツを着た主人公パイソン" width="947" height="654"><img class="logo" src="img/logo.webp" alt="WYRM Plus" width="1000" height="457"></div>
-   <div class="lead"><h1>ワイヤーひとつで成層圏を駆け抜けろ</h1><p>フック・スイング・ジャンプ！<br>簡単操作で楽しめるハイスピードワイヤーアクション</p>
+   <div class="lead"><h1><span>ワイヤーひとつで</span><wbr><span>成層圏を駆け抜けろ</span></h1><p>フック・スイング・ジャンプ！<br><span>簡単操作で楽しめる</span><wbr><span>ハイスピードワイヤーアクション</span></p>
    <div class="row"><a class="buy" href="https://store.steampowered.com/app/4221430/WYRM_Plus/?utm_source=website&amp;utm_medium=title"><svg class="st" viewBox="0 0 24 24" aria-hidden="true"><use href="#steam"/></svg>Steamで見る</a><a href="#story" id="go">スクロールでスタート</a></div></div>
   </section>
   <section class="scene" id="story"><div class="panel pic">
@@ -368,9 +391,9 @@ html.movie{overflow:hidden}
   </div></section>
  </main>
  <canvas id="front" aria-hidden="true"></canvas>
- <button type="button" class="hop" id="prev" aria-label="前の場面へ"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4 7 12l8 8"/></svg></button><button type="button" class="hop" id="next" aria-label="次の場面へ"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4l8 8-8 8"/></svg></button>
 </div></div>
 <canvas id="hang" aria-hidden="true"></canvas>
+<button type="button" class="hop" id="prev" aria-label="前の場面へ"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4 7 12l8 8"/></svg></button><button type="button" class="hop" id="next" aria-label="次の場面へ"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4l8 8-8 8"/></svg></button>
 <article id="guide">
  <div class="edge" aria-hidden="true"><img src="img/cloud1.webp" alt="" style="left:-6%;height:92%;top:4%"><img src="img/cloud3.webp" alt="" style="right:-5%;height:96%"><img src="img/cloud2.webp" alt="" style="left:27%;height:88%;top:14%"><img src="img/cloud1.webp" alt="" style="left:44%;height:100%;top:2%"></div>
  <div class="top"><h2>パイソンの攻略ガイド</h2><p>ようオレだ！奥の深いワイアームの世界へようこそ<br>プレイのコツを伝授していくから、ありがたく拝聴してくれ！</p>
@@ -681,7 +704,7 @@ hx2=document.querySelector('.items').getBoundingClientRect().left-(low?38:vw<=76
    if(dirty||scrollY!==lastY||Math.abs(lean)>.002||(now-drawn>beat&&scrollY<len+LA+H)){
     dirty=false;drawn=now;wave=now*.03;lastY=scrollY;
     $('track').style.transform=`translate3d(${-cam}px,0,0)`;
-    draw(cam,p,q);arrows();
+    draw(cam,p,q);if(!ready){ready=true;arrows()}
    }
   }
   requestAnimationFrame(tick);
@@ -691,9 +714,31 @@ hx2=document.querySelector('.items').getBoundingClientRect().left-(low?38:vw<=76
  const visit=(s,fast)=>{if(!s)return;if(side&&scenes.includes(s))scrollTo({top:s===scenes[0]?0:target(s),behavior:fast?'auto':'smooth'});else s.scrollIntoView()};
  const current=()=>{let k=0,m=1e9;scenes.forEach((s,i)=>{const d=Math.abs((i?target(s):0)-scrollY);if(d<m){m=d;k=i}});return k};
  const hop=d=>{const i=current()+d;visit(i<scenes.length?scenes[Math.max(0,i)]:$('guide'))};
- let aim=-1,aimed=0;                                       // 続けて押したら、動いている途中でもその分だけ先へ送る
- for(const[b,d]of[['prev',-1],['next',1]]){const e=$(b);let t;e.addEventListener('pointerdown',()=>{clearTimeout(t);e.classList.add('lit');t=setTimeout(()=>e.classList.remove('lit'),220)});e.onclick=()=>{const n=scenes.length,i=Math.max(0,Math.min(n,(performance.now()-aimed<900?aim:current())+d));aim=i;aimed=performance.now();visit(i<n?scenes[i]:$('guide'))}}
- const arrows=()=>{const k=current(),e=k===scenes.length-1,x=$('next');$('prev').hidden=!k;if(x.classList.contains('down')!==e){x.classList.toggle('down',e);x.setAttribute('aria-label',e?'攻略ガイドへ':'次の場面へ')}};
+ // 左右の矢印: 場面、ガイドの見出しの順に送る。画面に収まらない見出しは、途中の項目の頭で止めながら進む
+ const stops=()=>{
+  const top=e=>e.getBoundingClientRect().top+scrollY,off=document.querySelector('header').offsetHeight+12,view=S-off,max=document.documentElement.scrollHeight-innerHeight,a=scenes.map((s,i)=>i?target(s):0);
+  for(const s of document.querySelectorAll('#guide>.top,#guide>section')){
+   const end=s.getBoundingClientRect().bottom+scrollY,parts=[...s.querySelectorAll(':scope>*,.items>*,.gim>*,.help>*,.map>*')].map(e=>[top(e),e.getBoundingClientRect().bottom+scrollY]).sort((a,b)=>a[0]-b[0]);
+   let y=top(s.querySelector('h2')||s)-off;a.push(y);
+   while(end>y+off+view+4){
+    const n=parts.find(p=>p[1]>y+off+view-4&&p[0]>y+off+24);     // まだ全部は見えていない最初の項目
+    const big=parts.find(p=>p[0]<=y+off+24&&p[1]>y+off+view+4&&p[1]-p[0]<view*1.9);   // 1画面より少し長い項目は、下端まで見せてから次へ
+    y=big?big[1]-off-view+6:Math.min(n?n[0]-off:1e9,y+view*.85);a.push(y);
+   }
+  }
+  return a.map(y=>Math.round(Math.min(y,max))).filter((y,i,a)=>!i||y>a[i-1]+20);
+ };
+ let ready=false,aim=0,aimed=-1e4;                                     // 続けて押したら、動いている途中でもその分だけ先へ送る
+ const inGuide=()=>scrollY>len+LA*.6;
+ for(const[b,d]of[['prev',-1],['next',1]]){const e=$(b);let t;
+  e.addEventListener('pointerdown',()=>{clearTimeout(t);e.classList.add('lit');t=setTimeout(()=>e.classList.remove('lit'),220)});
+  e.onclick=()=>{const a=stops(),y=performance.now()-aimed<900?aim:scrollY,g=y>len+LA*.6?24:W*.1;
+   const n=d>0?a.find(v=>v>y+g):a.findLast(v=>v<y-g);if(n===undefined)return;aim=n;aimed=performance.now();scrollTo({top:n,behavior:'smooth'})}}
+ const arrows=()=>{const g=inGuide(),e=g||current()===scenes.length-1,p=$('prev'),x=$('next');
+  p.hidden=!g&&!current();x.hidden=g&&scrollY+innerHeight>document.documentElement.scrollHeight-6;
+  p.classList.toggle('v',g);x.classList.toggle('v',g);p.classList.toggle('up',g);x.classList.toggle('down',e);
+  p.setAttribute('aria-label',g?'上へ戻る':'前の場面へ');x.setAttribute('aria-label',g?'下へ進む':e?'攻略ガイドへ':'次の場面へ')};
+ addEventListener('scroll',()=>{if(side)arrows()},{passive:true});
  document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(a){e.preventDefault();visit($(a.hash.slice(1)))}});
  addEventListener('keydown',e=>{if(side&&scrollY<=len+LA+2&&!e.altKey&&!e.ctrlKey&&!e.metaKey&&(e.key==='ArrowRight'||e.key==='ArrowLeft')){e.preventDefault();hop(e.key==='ArrowRight'?1:-1)}});
  $('stage').addEventListener('focusin',e=>{if(!side)return;$('stage').scrollLeft=0;const s=e.target.closest('.scene');if(s&&e.target.matches(':focus-visible'))visit(s,true)});
@@ -701,8 +746,8 @@ hx2=document.querySelector('.items').getBoundingClientRect().left-(low?38:vw<=76
  // 横向きの操作も受け付ける
  addEventListener('wheel',e=>{if(side&&Math.abs(e.deltaX)>Math.abs(e.deltaY)){e.preventDefault();scrollBy(0,e.deltaX)}},{passive:false});
  let tx=0,ty=0;
- $('stage').addEventListener('touchstart',e=>{tx=e.touches[0].clientX;ty=e.touches[0].clientY},{passive:true});
- $('stage').addEventListener('touchend',e=>{const t=e.changedTouches[0],dx=t.clientX-tx;if(side&&Math.abs(dx)>45&&Math.abs(dx)>1.5*Math.abs(t.clientY-ty))hop(dx<0?1:-1)},{passive:true});
+ addEventListener('touchstart',e=>{tx=e.touches[0].clientX;ty=e.touches[0].clientY},{passive:true});
+ addEventListener('touchend',e=>{const t=e.changedTouches[0],dx=t.clientX-tx;if(side&&!inGuide()&&Math.abs(dx)>45&&Math.abs(dx)>1.5*Math.abs(t.clientY-ty))hop(dx<0?1:-1)},{passive:true});
  let rw=innerWidth,rh=innerHeight;
  // 確認用の全画面ボタン: 枠の中(Claude)で見ているときだけ出す。自分のサイトに置いたページには出ない
  {const f=$('full'),show=()=>{f.hidden=self===top||!document.fullscreenEnabled||!!document.fullscreenElement};show();
