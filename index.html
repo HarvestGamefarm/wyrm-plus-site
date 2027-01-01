@@ -271,6 +271,18 @@ summary{cursor:pointer;font-weight:900;min-height:48px;display:list-item;line-he
  .low .track dl{font-size:12.5px;gap:0 12px}
  .low .track .lead{gap:3px}.low .track .lead .buy{min-height:44px}
  .low .track .play::after{width:40px;height:40px}
+ /* 窓は画面の下まで伸ばす。--x はSafariのバーが隠れて広がった高さで、その分だけ窓も行間も広げる */
+ .side{--x:calc(100dvh - 100svh);--top:38svh}.side.low{--top:36svh}.side.fit{--x:0px}
+ .side .track{line-height:calc(1.55em + var(--x)*.025)}.low .track{font-size:12.5px}
+ .side .track .scene:not(:first-child){padding-top:calc(var(--top) + var(--x)*.65)}
+ .side .scene:not(:first-child)>.panel{min-height:min(calc((100svh + var(--x)*.35 - var(--top) - 14px)/var(--z,1)),270px)}
+ .side .panel p{margin-top:calc(5px + var(--x)*.03)}.side .panel li p{margin-top:1px}
+ .side .how{display:grid;align-content:center}
+ .side .track ol{margin-top:calc(8px + var(--x)*.04)}
+ .side .track li{padding-block:calc(6px + var(--x)*.04) calc(8px + var(--x)*.04)}
+ .side .get{grid-template-columns:1fr 1.25fr}.side .get .buy{margin-top:calc(8px + var(--x)*.03)}
+ .side .track dl{line-height:calc(1.5em + var(--x)*.025)}
+ .low .track h2{font-size:16.5px}.low .track li b{font-size:14px}.low .track li p,.low .track dl{font-size:12px}
 }
 .buy .st{width:1.35em;height:1.35em;fill:currentColor;flex:none;margin-right:.5em}header .buy em{font-style:normal}
 .end small{flex-basis:100%;font-size:13px;line-height:1.6;color:var(--soft)}
@@ -455,7 +467,7 @@ summary{cursor:pointer;font-weight:900;min-height:48px;display:list-item;line-he
    const low=s=>{const e=s.lastElementChild;return Math.max(e.getBoundingClientRect().bottom*(raw&&e.style.zoom||1)-box.top-S,small||wide?e.scrollHeight-e.clientHeight:0)};
    for(const s of scenes){const e=s.lastElementChild;e.style.zoom='';
     if(small||wide)for(let z=.96;low(s)>1&&z>=(wide?.6:.8);z-=.04)e.style.zoom=z}   // 背の低いスマホでは、はみ出す窓だけ少し縮める
-   if(wide){const z=Math.min(...scenes.slice(1).map(s=>+s.lastElementChild.style.zoom||1));if(z<1)for(const s of scenes.slice(1))s.lastElementChild.style.zoom=z}   // 窓ごとに大きさが変わらないよう、縮め方をそろえる
+   if(wide){const z=Math.min(...scenes.slice(1).map(s=>+s.lastElementChild.style.zoom||1));if(z<1)for(const s of scenes.slice(1))s.lastElementChild.style.zoom=z;$('track').style.setProperty('--z',z)}   // 窓ごとに大きさが変わらないよう、縮め方をそろえる
    root.classList.remove('fit');
    if(!wide&&scenes.some(s=>low(s)>1)){side=false;root.className='flat';for(const s of scenes)s.lastElementChild.style.zoom=''}
   }
