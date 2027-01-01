@@ -128,15 +128,16 @@ summary{cursor:pointer;font-weight:900;min-height:48px;display:list-item;line-he
 .item h3{align-self:end}
 .item .cost{align-self:end;width:82px;display:flex;align-items:center;justify-content:space-between;font-size:20px;font-weight:900;white-space:nowrap;font-variant-numeric:tabular-nums}
 .cost i{display:inline-block;width:15px;height:15px;border:4px solid var(--coin);background:#fff;border-radius:50%;margin-right:8px;flex:none}
-.gim{list-style:none;margin:36px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 48px}
-.gim li{all:unset;display:grid;grid-template-columns:128px minmax(0,1fr);gap:0 24px;align-items:center}
-.gim img{width:128px;height:128px;object-fit:contain}
-.gim .m{color:var(--soft);font-size:15px}
-#guide .gim p{margin-top:4px;font-size:16px;line-height:1.7}
+.gim{list-style:none;margin:36px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 24px}
+.gim li{all:unset;display:grid;grid-template-columns:112px minmax(0,1fr);gap:0 16px;align-items:center}
+.gim img{width:112px;height:112px;object-fit:contain}
+#guide .gim p{margin-top:4px;font-size:15.5px;line-height:1.7}
 .name{display:flex;align-items:center;gap:22px}
 .name img{width:clamp(96px,12vw,140px)}
 .help{margin-top:30px;display:grid;gap:30px 56px;grid-template-columns:repeat(2,minmax(0,1fr))}
-#guide .help p{margin-top:6px}
+#guide .help p{margin-top:6px;padding-left:1.25em;text-indent:-1.25em}.help .a{display:inline-block;width:1.25em;text-indent:0}
+@media(max-width:1080px){.gim{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){br.w{display:none}}
 .map{display:grid;grid-template-columns:minmax(0,1fr);gap:26px;list-style:none;margin:40px 0 0;padding:0}
 .map li{all:unset;display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:0 36px;align-items:center}
 .map img,.map .wait{width:100%;aspect-ratio:16/9;object-fit:cover}
@@ -353,7 +354,7 @@ html.movie{overflow:hidden}
 <canvas id="hang" aria-hidden="true"></canvas>
 <article id="guide">
  <div class="edge" aria-hidden="true"><img src="img/cloud1.webp" alt="" style="left:-6%;height:92%;top:4%"><img src="img/cloud3.webp" alt="" style="right:-5%;height:96%"><img src="img/cloud2.webp" alt="" style="left:27%;height:88%;top:14%"><img src="img/cloud1.webp" alt="" style="left:44%;height:100%;top:2%"></div>
- <div class="top"><h2>パイソンの攻略ガイド</h2><p>ようオレだ！奥の深いワイアームの世界へようこそ<br>プレイのコツを伝授していくから、ありがたく拝聴しとけよ！</p>
+ <div class="top"><h2>パイソンの攻略ガイド</h2><p>ようオレだ！奥の深いワイアームの世界へようこそ<br>プレイのコツを伝授していくから、ありがたく拝聴してくれ！</p>
   <nav class="jump" aria-label="攻略ガイドの目次"><a href="#g-chain">チェイン</a><a href="#g-items">アイテム</a><a href="#g-gim">ギミック</a><a href="#g-help">困ったとき</a><a href="#g-map">ステージ</a></nav></div>
 
  <section id="g-chain"><h2>チェインをつなぐ</h2><p>スピードに乗ってジャンプを続けると、チェインが増えていく<br>３の倍数で加速が1.2倍の大ジャンプが出るぞ！<br>このときエルヴニウムの吸引力も強まるから一石二鳥だな</p>
@@ -368,23 +369,23 @@ html.movie{overflow:hidden}
   <div class="item"><img src="img/item-slow.webp" alt="" width="128" height="128" loading="lazy"><h3>バレットタイム</h3><div class="cost"><i></i>300</div><p>長押しで２秒間、時間をスローに感じる事ができる<br>タイミングが計りやすくなるから、様々な場面で活躍するぞ</p></div>
   <div class="item"><img src="img/item-gather.webp" alt="" width="128" height="128" loading="lazy"><h3>マグネット</h3><div class="cost"><i></i>1,000</div><p>オレのお気に入り！エルヴニウムを吸引する範囲が広がるんだ<br>最初に手に入れておくと後々アイテム集めが楽になるぜ</p></div>
   <div class="item"><img src="img/item-slider.webp" alt="" width="128" height="128" loading="lazy"><h3>レールスライド</h3><div class="cost"><i></i>1,250</div><p>こいつはとんだじゃじゃ馬さ。使いこなしたら一人前だな<br>アンカーが滑って加速するんだ。長押しでホールドもできるぞ</p></div>
-  <div class="item"><img src="img/item-long.webp" alt="" width="128" height="128" loading="lazy"><h3>ロングアンカー</h3><div class="cost"><i></i>3,000</div><p>シンプルにアンカーが長くなるから買って損はないぜ</p></div>
+  <div class="item"><img src="img/item-long.webp" alt="" width="128" height="128" loading="lazy"><h3>ロングアンカー</h3><div class="cost"><i></i>3,000</div><p>シンプルにアンカーが長くなる<br>マネーイズパワー、買って損はないぜ</p></div>
  </div></section>
 
  <section id="g-gim"><h2>ステージギミック</h2><p>コースにはさまざまな仕掛けがある<br>厄介だが上手く利用すればがっつりタイムを短縮できるぜ！</p>
  <ol class="gim">
-  <li><img src="img/hook-turbo.webp" alt="" loading="lazy"><div><h3>ターボフック</h3><span class="m">全ステージ</span><p>これにアンカーを掛けると凄い勢いで回転するんだ<br>タイミングをミスらなきゃ強い味方になるぜ</p></div></li>
-  <li><img src="img/gim-ring.webp" alt="" loading="lazy"><div><h3>リングブースター</h3><span class="m">全ステージ</span><p>こいつを通るとリングの方向に一定速度で打ち出される<br>ありがたいときもあるが、スピードが乗ってると邪魔になったり<span style="white-space:nowrap">するんだよな……</span></p></div></li>
-  <li><img src="img/jelly.webp" alt="" loading="lazy"><div><h3>風船クラゲ</h3><span class="m">７面に群生</span><p>コースにこいつらを放置してる主催者は何を考えてんだ！？<br>触ると跳ね返されるから落ち着いて対応するんだ。ドローンを<span style="white-space:nowrap">用意しときな</span></p></div></li>
-  <li><img src="img/drone.webp" alt="" loading="lazy"><div><h3>野良ドローン</h3><span class="m">全ステージ</span><p>回収したら自由に使って良いルールになっているから、なるべく回収しておきたいな<br>アンカーを飛ばして取る事もできるぜ</p></div></li>
+  <li><img src="img/hook-turbo.webp" alt="" loading="lazy"><div><h3>ターボフック</h3><p>これにアンカーを掛けると<br class="w">凄い勢いで回転するんだ<br>タイミングをミスらなきゃ強い味方になるぜ</p></div></li>
+  <li><img src="img/gim-ring.webp" alt="" loading="lazy"><div><h3>リングブースター</h3><p>こいつを通るとリングの方向に<br class="w">一定速度で打ち出される<br>ありがたいときもあるが、<br class="w">スピードが乗ってると邪魔に<br class="w">なったり<span style="white-space:nowrap">するんだよな……</span></p></div></li>
+  <li><img src="img/jelly.webp" alt="" loading="lazy"><div><h3>風船クラゲ</h3><p>コースにこいつらを放置してる<br class="w">主催者は何を考えてんだ！？<br>触ると跳ね返されるから落ち着いて<br class="w">対応するんだ。ドローンを<span style="white-space:nowrap">用意しておきな</span></p></div></li>
+  <li><img src="img/drone.webp" alt="" loading="lazy"><div><h3>野良ドローン</h3><p>回収したら自由に使って良い<br class="w">ルールになっているから<br class="w"><span style="white-space:nowrap">なるべく</span>回収しておきたいところだ<br>アンカーを飛ばして取る事もできるぜ</p></div></li>
  </ol></section>
 
  <section id="g-help"><div class="name"><h2>困ったとき～<span style="display:inline-block">教えてパイソン先生！</span></h2><img src="img/trophy.webp" alt="緑の竜のぬいぐるみ" width="405" height="457" loading="lazy"></div><div class="help">
-  <div><h3>Q.スピードが出ません！</h3><p>A.落下の勢いを利用して振り子の原理で加速するんだ<br>慣れないうちはしばらく練習してみると良い<br>そのうち自然とできるようになるぜ</p></div>
-  <div><h3>Q.すぐ落ちてしまいます！</h3><p>A.レールにフックするときは、事前にアンカーを出しておくと良いぜ<br>それと落ちたらすぐにドローンを呼べるように構えておこう<br>バレットタイムを使うのもオススメだな</p></div>
-  <div><h3>Q.先へ進めない……</h3><p>A.まずはコンティニューを強化していこう<br>野良ドローンも優先して回収するんだ<br>そのうち上達してどんどん進めるようになるぞ</p></div>
-  <div><h3>Q.クラゲを何とかしてくれませんか？</h3><p>A.焼いて食うと案外美味いらしいぜ<br>冗談は置いといて、ドローンを構えておく事だな<br>それと跳ね方によっては役に立つときもあるんだ</p></div>
-  <div><h3>Q.ドローンを間違えて呼んじゃった！</h3><p>A.つかまる前ならドローンボタンを長押しすればキャンセルできる<br>キャンセル料も掛からないからおトクさ</p></div>
+  <div><h3>Q.スピードが出ません！</h3><p><span class="a">A.</span>落下の勢いを利用して振り子の原理で加速するんだ<br>慣れないうちはしばらく練習してみると良い<br>そのうち自然とできるようになるぜ</p></div>
+  <div><h3>Q.すぐ落ちてしまいます！</h3><p><span class="a">A.</span>レールにフックするときは、<br class="w">事前にアンカーを出しておくと良いぜ<br>それと落ちたらドローンを呼べるように構えておこう<br>バレットタイムを使うのもオススメだな</p></div>
+  <div><h3>Q.先へ進めない……</h3><p><span class="a">A.</span>まずはコンティニューを強化していこう<br>野良ドローンも優先して回収するんだ<br>そのうち上達してどんどん進めるようになるぞ</p></div>
+  <div><h3>Q.クラゲを何とかしてくれませんか？</h3><p><span class="a">A.</span>焼いて食うと案外美味いらしいぜ<br>冗談は置いといて、ドローンを構えておく事だな<br>それと跳ね方によっては役に立つときもあるんだ</p></div>
+  <div><h3>Q.ドローンを間違えて呼んじゃった！</h3><p><span class="a">A.</span>つかまる前ならドローンボタンを<br class="w">長押しすればキャンセルできる<br>キャンセル料も掛からないからおトクさ</p></div>
  </div></section>
 
  <section id="g-map"><div class="duo"><div><h2>ステージ紹介</h2><p>ステージの特徴を紹介するぜ<br>当然だが後半ほど手強くなってくるからな</p></div><img src="img/drone.webp" alt="プロペラで飛ぶ赤いドローン" width="450" height="450" loading="lazy"></div>
